@@ -6,21 +6,10 @@ The page, top to bottom:
 
 1. **Home**: the logo over the animated Sakura District, Play for Free (goes to How to Play) and Summon Now (goes to the Hero Showcase).
 2. **How to Play** (`#howto`): the five steps of the beta.
-3. **Hero Showcase + Trailer** (`#heroes`, `#trailer`): the hero roster sorted Rare, Epic, Legendary, Mythic, the five elements, and the trailer frame.
+3. **Hero Showcase** (`#heroes`): the hero roster sorted Rare, Epic, Legendary, Mythic, and the five elements. The trailer is no longer on the page; it stays in the `trailer` folder next to this one.
 4. **Bestiary + Map Info** (`#bestiary`, `#maps`): the monsters, the bosses in their own group, then the three worlds.
 
 Top left of the home screen: **Wiki** opens `wiki.html` (the game wiki) in a new tab; **Help Center** is shown greyed out and is not a link yet.
-
-## Trailer
-
-The trailer frame plays `assets/trailer.mp4`, the 60-second Pixeloria cinematic trailer (1280 × 720, about 21 MB, under GitHub's 25 MB limit for files uploaded in the browser), with `assets/trailer-poster.png` (the logo shot) showing before it plays. Both are made by `py -3 build.py video` in the `trailer` folder, which writes them here.
-
-To show a different trailer, change one place at the top of the `<script>` in `index.html`: a video file in this folder or a YouTube link. Leave it empty for an empty frame marked "Coming soon".
-
-```js
-const TRAILER='assets/trailer.mp4';
-const TRAILER_POSTER='assets/trailer-poster.png';
-```
 
 ## Art made in Pixelorama
 
