@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixeloria</title>
+<meta name="claude:search" content="Open beta site for Pixeloria, a browser pixel-art anime auto-battler where the top heroes can be minted as in-game assets on the Solana testnet. Shows an animated Sakura District scene under the gold pixel logo, how to play, a hero showcase with animated sprites and the cinematic trailer, and a bestiary with map info. Night-time Japanese festival pixel art in navy and gold, laid out like a free-to-play web3 game homepage.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a web3 game's open-beta homepage, excited but careful with money and wallets
+   IDEA a classic game site: full-screen world with the logo and big Play / Summon buttons, then How to Play,
+        Hero Showcase + Trailer and Bestiary + Map Info, top to bottom
+   PICTURE the Pixelorama Sakura District (no characters) filling the first screen; later the animated hero roster
+   COLOUR night navy ground, gold frames and buttons, crimson-moon orange, rarity colours
+   TYPE Poppins 800 for big headings and reading, Press Start 2P for buttons, tags and pixel labels
+   LAYOUT hero: one centred title block, X and Discord top right; then full-width bands; phone: one column */
+:root{color-scheme:dark;--bg:#120c24;--bg2:#1a1236;--panel:#221a44;--ink:#f4ecff;--mute:#c3b8e4;--gold:#ffc93c;--moon:#ff6a3d;--pink:#ff3d6e;--line:#3a2f6b;--out:#140a12;--R:#4ea8ff;--E:#b36bff;--L:#ffc93c;--M:#ff3d6e;--fire:#ff7a3d;--water:#5ab8ff;--wind:#7dffb0;--light:#ffe27a;--dark:#c77dff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;image-rendering:pixelated}
+a{color:var(--gold)}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:14px}
+h3{font-size:19px}
+p{margin:0 0 12px}
+.px{font-family:'Press Start 2P',monospace;font-weight:400;letter-spacing:0}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px;max-width:64ch;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:3px solid var(--gold);background:rgba(18,12,36,.45);color:var(--gold);text-decoration:none;cursor:pointer;font:12px 'Press Start 2P',monospace;margin:4px 8px 4px 0}
+.btn:hover{background:var(--gold);color:var(--out)}
+.btn.fill{background:var(--gold);color:var(--out)}
+.btn.fill:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.55;cursor:not-allowed;filter:none}
+:is(.btn,.soc a,.lang-btn,.lang-list button,.chip,.card,.arw,.down,.legal a):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn img{width:16px}
+.hero .soc{position:absolute;z-index:3;top:clamp(16px,3vh,32px);right:max(5vw,16px);display:flex;gap:10px}
+.soc a{display:grid;place-items:center;width:48px;height:48px}
+.toplinks{position:absolute;z-index:3;top:clamp(16px,3vh,32px);left:max(5vw,16px);height:48px;display:flex;align-items:center;gap:32px;font:13px 'Press Start 2P',monospace;white-space:nowrap;text-shadow:2px 0 var(--out),-2px 0 var(--out),0 2px var(--out),0 -2px var(--out),2px 2px var(--out),-2px 2px var(--out),2px -2px var(--out),-2px -2px var(--out),3px 3px 0 var(--out)}
+.toplinks a{color:var(--gold);text-decoration:none;padding:6px 0 5px;border-bottom:3px solid transparent}
+.toplinks a:hover{color:#fff3c4;border-bottom-color:currentColor}
+.toplinks a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.toplinks .soon{color:var(--mute);opacity:.6;cursor:default}
+@media (max-width:600px){.toplinks{height:44px;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;font-size:10px}.toplinks a{padding:0;border-bottom-width:2px}}
+.soc img{width:48px;height:48px;transition:transform .12s}
+.soc a[href]:hover img{transform:translateY(-3px)}
+.lang{position:relative}
+.lang-btn{position:relative;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer}
+.lang-btn:hover img{transform:translateY(-3px)}
+.lang-btn .flag{position:absolute;right:4px;bottom:4px;width:20px;height:14px;image-rendering:pixelated;transition:transform .12s}
+.lang-list{position:absolute;top:calc(100% + 14px);right:0;z-index:5;min-width:300px;max-width:calc(100vw - 32px);margin:0;padding:8px 0;list-style:none;background:#0e091e;border:3px solid var(--gold);box-shadow:0 0 0 3px var(--out),0 14px 28px rgba(0,0,0,.55)}
+.lang-list[hidden]{display:none}
+.lang-list button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:10px 16px;background:none;border:0;color:var(--ink);font:11px/1.4 'Press Start 2P',monospace;text-align:left;cursor:pointer}
+.lang-list button:hover,.lang-list button:focus-visible{background:var(--panel);color:var(--gold)}
+.lang-list button[aria-current=true]{color:var(--gold)}
+.lang-list .lf{display:flex;align-items:center;gap:12px}
+.lang-list .lf img{flex:none;width:30px;height:22px;image-rendering:pixelated}
+.lang-list button[aria-current=true]::after{content:"";flex:none;width:16px;height:16px;background:url(assets/ui/i-check.png) center/16px no-repeat;image-rendering:pixelated}
+[data-social]:not([href]){cursor:default}
+.hero{position:relative;min-height:max(640px,100svh);padding:clamp(28px,6vh,80px) max(5vw,16px) 96px;overflow:hidden;display:grid;align-items:center}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 50% 58% at 50% 46%,rgba(14,9,30,.82),rgba(14,9,30,.5) 55%,rgba(14,9,30,0) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,760px);justify-content:center;gap:24px;align-items:start;text-align:center}
+.hero .logo{--s:4;display:block;width:calc(136px*var(--s));height:calc(46px*var(--s));margin:0 auto 18px;background:url(assets/logo-anim.png) 0 0/calc(3264px*var(--s)) 100% no-repeat;image-rendering:pixelated;animation:shine 2s steps(24) infinite}
+@keyframes shine{to{background-position-x:calc(-3264px*var(--s))}}
+.hero p{font-size:clamp(17px,1.6vw,20px);line-height:1.55;max-width:26em;text-shadow:0 2px 0 var(--out);margin:0 auto 22px;text-wrap:balance}
+.hero .btn{min-height:68px;padding:16px 28px;gap:14px;font-size:16px;margin:6px;white-space:nowrap;background:var(--gold);color:var(--out);box-shadow:inset -4px -4px 0 rgba(0,0,0,.22),inset 4px 4px 0 rgba(255,255,255,.4);transition:transform .12s}
+.hero .btn.mint{background:#7a3ce0;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);box-shadow:inset -4px -4px 0 rgba(0,0,0,.28),inset 4px 4px 0 rgba(255,255,255,.25)}
+.hero .btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.hero .btn img{width:32px;height:32px}
+.hero small{display:block;margin-top:14px;color:var(--mute);font-size:14px;text-shadow:0 2px 0 var(--out)}
+.down{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);width:44px;height:44px;display:grid;place-items:center;border:3px solid var(--ink);background:rgba(14,9,30,.5);color:var(--ink);text-decoration:none;font:14px 'Press Start 2P',monospace}
+/* every band below the homepage sits on one of the game's stage backgrounds. The picture is a
+   sticky layer the height of the screen, so it stays in view while the section scrolls past */
+.scene{position:relative;padding-top:0;padding-bottom:0;background:#0b0718;overflow:hidden;overflow:clip}
+.scene>.sky{position:sticky;top:0;height:100vh;height:100lvh;margin:0 calc(-1*max(5vw,16px)) -100vh;margin-bottom:-100lvh;background:#0b0718 center bottom/cover no-repeat;image-rendering:pixelated}
+.scene>.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,7,24,.74),rgba(11,7,24,.88))}
+.scene>.wrap{position:relative;padding:clamp(48px,6vw,88px) 0}
+.scene h2{color:#fff}
+.scene .lede{color:#ddd3f5}
+.ghost{font:clamp(26px,5.4vw,64px) 'Press Start 2P',monospace;color:rgba(255,255,255,.08);white-space:nowrap;margin:0 0 -12px;text-align:center}
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{background:rgba(34,26,68,.88);padding:20px;border-top:4px solid var(--gold)}
+.step img{width:32px;height:32px;margin-bottom:12px}
+.step h3{margin-bottom:8px}
+.step h3::before{counter-increment:s;content:counter(s) ". ";color:var(--gold)}
+.step p{color:var(--mute);margin:0;font-size:15px}
+.roster{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+.panel{border:24px solid transparent;border-image:url(assets/ui/f-panel.png) 8 fill/24px round;image-rendering:pixelated}
+.detail{position:sticky;top:84px}
+.stage{display:grid;place-items:center;height:210px;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--rc) 30%,transparent),transparent 65%);border-bottom:3px solid var(--line);margin-bottom:14px}
+.dname{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dname h3{font:16px 'Press Start 2P',monospace}
+.tag{font:9px 'Press Start 2P',monospace;padding:5px 7px;color:var(--out);background:var(--rc,var(--gold))}
+.tag.mint{background:none;color:var(--wind);box-shadow:inset 0 0 0 2px var(--wind)}
+.sub{color:var(--mute);margin:10px 0 12px;font-size:15px}
+.poses{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.poses button{min-height:44px;padding:8px 12px;border:3px solid var(--line);background:none;color:var(--ink);font:10px 'Press Start 2P',monospace;cursor:pointer}
+.poses button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.stat{display:grid;grid-template-columns:5.8em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bar{height:12px;background:#0d0820;box-shadow:0 0 0 2px var(--out)}
+.bar i{display:block;height:100%;background:var(--bc,var(--gold))}
+.stat b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.skill{margin-top:12px;padding-top:12px;border-top:3px solid var(--line);font-size:15px}
+.skill .px{font-size:11px;color:var(--gold);display:block;margin-bottom:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;background:none;color:var(--ink);border:3px solid var(--line);font:10px 'Press Start 2P',monospace;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.chip img{width:16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.card{position:relative;border:24px solid transparent;border-image:var(--frame) 8 fill/24px round;image-rendering:pixelated;padding:0;background:none;color:var(--ink);cursor:pointer;text-align:center;font:inherit;margin:0}
+.card .spr{margin:-6px auto 2px}
+.card .nm{display:flex;justify-content:center;align-items:center;gap:6px;font:10px 'Press Start 2P',monospace}
+.card .nm img{width:12px}
+.card small{display:block;color:var(--mute);font-size:12px;margin-top:4px;line-height:1.25}
+.card .mint{position:absolute;top:-16px;right:-16px;display:block;padding:4px;background:var(--out);box-shadow:inset 0 0 0 2px var(--wind)}
+.card .mint img{display:block;width:16px;height:16px}
+.card[aria-current=true]{filter:drop-shadow(0 0 6px var(--gold))}
+.card[hidden]{display:none}
+.spr{--s:2;width:calc(60px*var(--s));height:calc(48px*var(--s));background-image:var(--img);background-size:calc(660px*var(--s)) calc(48px*var(--s));background-repeat:no-repeat;image-rendering:pixelated;animation:idle 1s steps(3) infinite}
+.spr.walk{animation:walk .6s steps(4) infinite}
+.spr.atk{animation:atk .75s steps(3) infinite}
+.spr.flip{transform:scaleX(-1)}
+.card:hover .spr,.card:focus-visible .spr{animation:atk .75s steps(3) infinite}
+@keyframes idle{from{background-position-x:0}to{background-position-x:calc(-180px*var(--s))}}
+@keyframes walk{from{background-position-x:calc(-240px*var(--s))}to{background-position-x:calc(-480px*var(--s))}}
+@keyframes atk{from{background-position-x:calc(-480px*var(--s))}to{background-position-x:calc(-660px*var(--s))}}
+.elems{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;margin-top:48px;padding:24px 28px;background:var(--bg2);border-left:4px solid var(--gold)}
+.elems p{margin:0;color:var(--mute)}
+.elems h3{margin-bottom:6px}
+.cycle{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;font:10px 'Press Start 2P',monospace}
+.el{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:6px 4px;min-width:64px;color:var(--c)}
+.el img{width:28px;height:28px}
+.arrow{color:var(--mute)}
+.sep{width:2px;height:48px;background:var(--line);margin:0 10px}
+.trailer{margin-top:clamp(56px,7vw,104px);text-align:center}
+.tv{max-width:960px;margin:0 auto}
+.screen{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 50% 45%,#2c1f58,#0b0718 75%);box-shadow:inset 0 0 0 3px var(--out)}
+.screen video,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.screen .empty{display:grid;justify-items:center;gap:18px;font:11px 'Press Start 2P',monospace;color:var(--mute)}
+.screen .empty img{width:64px;height:64px;opacity:.6}
+.wtop{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.arws{display:flex;gap:10px;margin-bottom:32px}
+.arw{width:48px;height:48px;border:3px solid var(--gold);background:none;color:var(--gold);font:14px 'Press Start 2P',monospace;cursor:pointer}
+.arw:disabled{opacity:.3;cursor:default}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.world{scroll-snap-align:start;background:var(--panel)}
+.world .shot{position:relative;aspect-ratio:16/9;background-size:cover;background-position:center bottom;image-rendering:pixelated;display:grid;place-items:center}
+.world .shot::before{content:"";position:absolute;inset:0;background:rgba(14,9,30,.28)}
+.world .nm{position:relative;font-size:clamp(20px,2.2vw,28px);font-weight:800;color:#fff;text-transform:uppercase;text-shadow:0 3px 0 var(--out),0 0 18px rgba(0,0,0,.6);text-align:center;padding:0 12px}
+.world .body{padding:16px 18px 18px;font-size:15px;color:var(--mute)}
+.world .body b{color:var(--ink)}
+.pool{display:flex;flex-wrap:wrap;margin:10px -6px 0}
+.pool span{display:block;width:56px;overflow:hidden}
+.pool .spr{--s:1;animation-duration:1.2s}
+.maps{margin-top:clamp(56px,7vw,104px)}
+.beasts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.beast{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;background:var(--panel);padding:10px 14px 10px 4px;border-left:4px solid var(--line)}
+.cat{display:flex;align-items:center;gap:12px;margin:0 0 16px;font:13px 'Press Start 2P',monospace;font-weight:400;color:var(--gold)}
+.cat img{width:24px;height:24px}
+.cat.boss{margin-top:44px;color:var(--M)}
+.bosses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bossc{background:var(--panel);border-top:4px solid var(--M)}
+.bossc .stage{height:190px;margin:0}
+.bossc .bb{padding:14px 18px 18px}
+.bossc h4{display:flex;align-items:center;gap:8px;margin:10px 0 6px;font-size:12px;font-weight:400}
+.bossc h4 img{width:14px}
+.bossc .nums{font-size:14px}
+.bossc p{margin:6px 0 0;font-size:14px;color:var(--mute);line-height:1.4}
+.beast .px{font-size:9px;display:flex;gap:6px;align-items:center}
+.beast .px img{width:12px}
+.beast p{margin:4px 0 0;font-size:14px;color:var(--mute);line-height:1.35}
+.beast .nums{font-size:13px;margin-top:4px}
+.beast .nums span{white-space:nowrap}
+footer{background:#0b0718;padding:32px 16px 40px;text-align:center;color:var(--mute);font-size:14px}
+footer .home{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:12px 'Press Start 2P',monospace;margin-bottom:10px}
+footer .home img{width:136px;height:46px}
+.community{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:2px 0 16px}
+.community .btn{margin:0;padding:6px 18px 6px 8px}
+.community .btn img{width:32px;height:32px}
+.community .btn:not([href]):hover{background:rgba(18,12,36,.45);color:var(--gold)}
+.legal{display:flex;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.legal a{color:var(--mute);text-decoration:none;padding:6px 10px;border-left:1px solid var(--line)}
+.legal a:first-child{border-left:0}
+.legal a:hover{color:var(--gold)}
+@media (max-width:1100px){.loop{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){.roster{grid-template-columns:minmax(0,1fr)}.detail{position:static}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.rail{grid-auto-columns:calc((100% - 20px)/2)}}
+@media (max-width:820px){.hero{min-height:0;padding-top:84px;padding-bottom:calc(66vw + 16px)}.down{display:none}.hero::before{background:linear-gradient(rgba(14,9,30,.88),rgba(14,9,30,.6) 50%,rgba(14,9,30,0) 75%)}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .logo{--s:3}.elems{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.bosses{grid-template-columns:minmax(0,1fr)}.screen .empty img{width:48px;height:48px}.pool span{width:50px}.soc a,.lang-btn{width:44px;height:44px}.soc img{width:32px;height:32px}.lang-btn .flag{right:9px;bottom:10px;width:10px;height:7px}.hero .logo{--s:2}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.loop{grid-template-columns:minmax(0,1fr)}.rail{grid-auto-columns:86%}.sep{display:none}.btn{font-size:11px}.hero .btn{width:100%;margin:6px 0;min-height:62px;padding:14px 20px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.spr,.card:hover .spr,.hero .logo{animation:none!important}html{scroll-behavior:auto}}
+/* Play for Free: Connect Wallet, then the intro, then the game */
+body.noscroll{overflow:hidden}
+.play{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(8,4,18,.82)}
+.play[hidden],.intro[hidden]{display:none}
+.wbox{position:relative;width:min(470px,100%);text-align:center}
+.wbox .wic{width:48px;height:48px}
+.wbox h2{font-size:16px;line-height:1.5;color:var(--gold);margin:8px 0 12px}
+.wbox p{font-size:14px;line-height:1.55;color:var(--mute);margin:0 0 18px}
+.wx{position:absolute;top:-14px;right:-14px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.wx img{width:24px;height:24px}
+.wlist{display:grid;gap:10px}
+.wrow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 16px;border:3px solid var(--gold);background:rgba(18,12,36,.65);color:var(--ink);text-decoration:none;font:12px 'Press Start 2P',monospace;cursor:pointer;text-align:left}
+.wrow b{font-weight:400;font-size:10px;color:var(--gold)}
+.wrow:hover{background:var(--gold);color:var(--out)}
+.wrow:hover b{color:var(--out)}
+.wrow.off{border-color:var(--line)}
+.wrow.off b{color:var(--mute)}
+.wrow.off:hover{background:var(--panel);color:var(--ink)}
+.wrow.off:hover b{color:var(--gold)}
+.wrow.wait{opacity:.7;cursor:progress}
+:is(.wrow,.wx):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wmsg{min-height:16px;margin:14px 0 0;font:10px/1.6 'Press Start 2P',monospace;color:var(--mute)}
+.wmsg.ok{color:#8ff0a8}
+.wmsg.bad{color:var(--pink)}
+.intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:#000}
+.intro video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}
+/* a phone held upright gets the intro sideways, like the game */
+@media (pointer:coarse) and (orientation:portrait) and (max-width:599px){.intro video{left:50%;top:50%;width:100vh;width:100dvh;height:100vw;max-width:none;transform:translate(-50%,-50%) rotate(90deg)}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" id="home" data-ta="aria.hero" aria-label="Pixeloria open beta">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="toplinks"><a href="wiki.html" target="_blank" rel="noopener" data-t="nav.wiki">Wiki</a><span class="soon" data-t="nav.help">Help Center</span></div>
+  <div class="soc"><a data-social="x" data-ta="aria.x" aria-label="Pixeloria on X"><img src="assets/ui/i-x.png" alt=""></a><a data-social="discord" data-ta="aria.discord" aria-label="Pixeloria Discord server"><img src="assets/ui/i-discord.png" alt=""></a>
+    <div class="lang"><button type="button" class="lang-btn" id="langBtn" aria-expanded="false" aria-controls="langList" aria-label="Language: English"><img src="assets/ui/i-globe.png" alt=""><img class="flag" id="langFlag" src="assets/ui/flag-en-mini.png" alt=""></button><ul class="lang-list" id="langList" hidden></ul></div>
+  </div>
+  <div class="wrap">
+    <div>
+      <h1><span class="logo" role="img" aria-label="Pixeloria"></span></h1>
+      <p data-t="hero.p">Lead a team of heroes against endless waves of monsters.</p>
+      <a class="btn fill" href="#play"><img src="assets/ui/i-play.png" alt=""><span data-t="hero.play">Play for Free</span></a>
+      <a class="btn mint" href="#heroes"><img src="assets/ui/i-token.png" alt=""><span data-t="hero.mint">Summon Now</span></a>
+      <small data-t="hero.note">Testnet only. Beta heroes and points have no monetary value.</small>
+    </div>
+  </div>
+  <a class="down" href="#howto" data-ta="aria.down" aria-label="Scroll to how to play">▼</a>
+</section>
+
+<section class="band scene" id="howto">
+  <div class="sky" aria-hidden="true" style="background-image:url(assets/bg-3.png)"></div>
+  <div class="wrap">
+    <p class="ghost" aria-hidden="true" data-t="beta.ghost">OPEN BETA</p>
+    <h2 data-t="beta.h">How to Play</h2>
+    <p class="lede" data-t="beta.lede">The beta tests two things at once: the game, and its optional on-chain layer. Everything runs on the Solana testnet, so nothing you do costs real money.</p>
+    <div class="loop">
+      <div class="step"><img src="assets/ui/i-sword.png" alt=""><h3 data-t="beta.s1h">Play</h3><p data-t="beta.s1p">Play in your browser on a PC or phone. No wallet is needed to battle, summon or level up.</p></div>
+      <div class="step"><img src="assets/ui/i-wallet.png" alt=""><h3 data-t="beta.s2h">Connect</h3><p data-t="beta.s2p">Link a Solana wallet such as Phantom, Solflare or Backpack. Fees are paid in SOL, but minting is free during the beta test: there is no gas fee.</p></div>
+      <div class="step"><img src="assets/ui/i-token.png" alt=""><h3 data-t="beta.s3h">Mint</h3><p data-t="beta.s3p">Mint an Epic or better hero as an in-game asset. Minting is optional, and the game plays the same without it.</p></div>
+      <div class="step"><img src="assets/ui/i-market.png" alt=""><h3 data-t="beta.s4h">Trade</h3><p data-t="beta.s4p">List or buy heroes with SHARD points on the testnet market.</p></div>
+      <div class="step"><img src="assets/ui/i-question.png" alt=""><h3 data-t="beta.s5h">Report</h3><p data-t="beta.s5p">Tell us what broke, what felt slow and what was fun. Your reports set the list for launch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band scene" id="heroes">
+  <div class="sky" aria-hidden="true" style="background-image:url(assets/bg-1.png)"></div>
+  <div class="wrap">
+    <h2 data-t="heroes.h">Hero Showcase</h2>
+    <p class="lede" data-t="heroes.lede">Twelve originals, from Rare to Mythic. Epic, Legendary and Mythic heroes can be minted as in-game assets in the beta. Pick one to see it move, and hover a card to see it attack.</p>
+    <div class="roster">
+      <aside class="panel detail" id="detail" aria-live="polite"></aside>
+      <div>
+        <div class="chips" id="chips" role="group" data-ta="aria.filter" aria-label="Filter by element"></div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+    <div class="elems">
+      <div><h3 data-t="elems.h">Five elements</h3><p data-t="elems.p">A hero deals 30% more damage to a foe its element beats. Fire burns wind, wind scatters water, water douses fire. Light and dark are each strong against the other.</p></div>
+      <div class="cycle" id="cycle"></div>
+    </div>
+    <div class="trailer" id="trailer">
+      <h2 data-t="trailer.h">Trailer</h2>
+      <div class="panel tv"><div class="screen" id="tv"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band scene" id="bestiary">
+  <div class="sky" aria-hidden="true" style="background-image:url(assets/bg-2.png)"></div>
+  <div class="wrap">
+    <h2 data-t="beasts.h">Bestiary</h2>
+    <p class="lede" data-t="beasts.lede">Monsters &amp; demons, each with a trick.</p>
+    <h3 class="cat"><img src="assets/ui/i-sword.png" alt=""><span data-t="beasts.foes">Monsters</span></h3>
+    <div class="beasts" id="beasts"></div>
+    <h3 class="cat boss"><img src="assets/ui/i-crown.png" alt=""><span data-t="beasts.bosses">Bosses</span></h3>
+    <div class="bosses" id="bosses"></div>
+    <div class="maps" id="maps">
+      <div class="wtop">
+        <div><h2 data-t="worlds.h">Map Info</h2><p class="lede" data-t="worlds.lede">Ten stages of five waves each. The fifth wave is always a boss.</p></div>
+        <div class="arws"><button class="arw" id="prev" data-ta="aria.prev" aria-label="Previous world">◀</button><button class="arw" id="next" data-ta="aria.next" aria-label="Next world">▶</button></div>
+      </div>
+      <div class="rail" id="rail" tabindex="0" data-ta="aria.worlds" aria-label="Worlds"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="home" href="#home" data-ta="aria.home" aria-label="Pixeloria home"><img src="assets/logo.png" alt=""></a>
+  <div class="community"><a class="btn" data-social="x"><img src="assets/ui/i-x.png" alt=""><span data-t="foot.x">Follow on X</span></a><a class="btn" data-social="discord"><img src="assets/ui/i-discord.png" alt=""><span data-t="foot.discord">Join Discord</span></a></div>
+  <div data-t="foot.legal">© 2026 Pixeloria. Original heroes and pixel art. Beta assets are testnet-only and have no monetary value.</div>
+  <div class="legal"><a href="#howto" data-t="nav.beta">How to Play</a><a href="#heroes" data-t="nav.heroes">Heroes</a><a href="#trailer" data-t="nav.trailer">Trailer</a><a href="#bestiary" data-t="nav.bestiary">Bestiary</a><a href="#maps" data-t="nav.maps">Map Info</a></div>
+</footer>
+
+<div class="play" id="play" hidden role="dialog" aria-modal="true" aria-labelledby="playH">
+  <div class="panel wbox">
+    <button type="button" class="wx" id="playX" data-ta="aria.close" aria-label="Close"><img src="assets/ui/i-close.png" alt=""></button>
+    <img class="wic" src="assets/ui/i-wallet.png" alt="">
+    <h2 class="px" id="playH" data-t="w.h">Connect your wallet</h2>
+    <p id="wp" data-t="w.p">Connect a Solana wallet to play the open beta. Connecting only shares your wallet address. Nothing is signed or sent.</p>
+    <div class="wlist" id="wlist"></div>
+    <p class="wmsg" id="wmsg" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<div class="intro" id="intro" hidden><video id="introV" src="assets/play-intro.mp4" muted playsinline preload="none"></video></div>
+
+<script>
+{
+/* COMMUNITY LINKS: paste your X profile and Discord invite between the quotes,
+   e.g. x:'https://x.com/yourname', discord:'https://discord.gg/yourcode'. Empty = shown as "Coming soon". */
+const SOCIAL={x:'',discord:''};
+
+/* TRAILER: put the trailer between the quotes, either a video file in this folder (e.g. 'assets/trailer.mp4')
+   or a YouTube link. Empty = an empty video frame marked "Coming soon".
+   TRAILER_POSTER: the picture a video file shows before it plays (not used for YouTube). */
+const TRAILER='assets/trailer.mp4';
+const TRAILER_POSTER='assets/trailer-poster.png';
+
+/* WALLET_DEMO: true = Connect Wallet is a demo for now: every wallet button "connects" a demo address,
+   no wallet app needed. false = real Solana wallets (Phantom, Solflare, Backpack), see PLAY below. */
+const WALLET_DEMO=true;
+
+/* LANGUAGES: English is written in this page (the data-t / data-ta attributes above and EN below).
+   The others load from lang/<code>.json, which use the same keys. Hero, foe, world and move names stay in English. */
+const LANGS=[['en','English'],['pt','Português'],['es','Español'],['fil','Filipino'],['tr','Türkçe'],['id','Bahasa Indonesia']];  // each has a flag in assets/ui/flag-<code>.png
+const EN={
+ 'r.R':'Rare','r.E':'Epic','r.L':'Legendary','r.M':'Mythic',
+ 'e.fire':'Fire','e.water':'Water','e.wind':'Wind','e.light':'Light','e.dark':'Dark','all':'All',
+ 'card':'{name}, {rarity} {element} hero','card.mint':'{name}, {rarity} {element} hero, can be minted',
+ 'melee':'Melee','ranged':'Ranged','aria.anim':'Animation','pose.idle':'Idle','pose.walk':'Walk','pose.atk':'Attack',
+ 'stat.hp':'HP','stat.atk':'Attack','stat.rg':'Range',
+ 'skill':'Super move with {m}× power. Strong against {el} foes (+30%).','skill.mint':'Can be minted as an in-game asset in the beta.','tag.mint':'Mintable','skill.rare':'Rare heroes stay in-game only.',
+ 'boss':'Boss','world':'World {n}',
+ 'w.0':'Stages 1 to 10. Lantern-lit bridges under a red moon.',
+ 'w.1':'Stages 11 to 20. Tall bamboo, falling leaves and tengu in the canopy.',
+ 'w.2':'Stages 21 to 30. The walls of the Demon Shogun, lit by fire.',
+ 'f.ninja':'Quick blades from the shadows.','f.brute':'Slow, tough and hits hard.','f.ghost':'A drifting ghost.',
+ 'f.skull':'A flying skull that strikes fast.','f.slime':'Soaks up hits.','f.boss':'Boss of the Sakura District.',
+ 'f.kappa':'Heals the foes around it.','f.tengu':'The fastest foe in the forest.','f.frog':'A hopping frog yokai.',
+ 'f.tlord':'Calls in two tengu at a time.','f.guard':'Its shield blocks half the damage.','f.bomber':'Rushes in and explodes.',
+ 'f.shogun':'Armoured, and enrages at half health.',
+ 'w.connect':'Connect','w.get':'Install','w.open':'Open app','w.wait':'Approve the connection in {w}…',
+ 'w.ok':'Connected: {a}','w.no':'The connection was cancelled. Try again.',
+ 'w.pd':'Demo for now: pick any wallet to continue. No wallet app is needed, and nothing is signed or sent.',
+ 'w.waitd':'Connecting {w}…','w.okd':'Connected (demo): {a}',
+ 'soon':'Coming soon','aria.lang':'Language'
+};
+let LANG='en',DICT={};
+const BASE={};
+document.querySelectorAll('[data-t]').forEach(el=>{BASE[el.dataset.t]=el.innerHTML;});
+document.querySelectorAll('[data-ta]').forEach(el=>{BASE[el.dataset.ta]=el.getAttribute('aria-label');});
+const t=(k,v)=>{let s=DICT[k]??EN[k]??BASE[k]??k;if(v)for(const n in v)s=s.split(`{${n}}`).join(v[n]);return s;};
+const up=s=>s.toLocaleUpperCase(LANG);
+const rar=r=>t('r.'+r),elem=e=>t('e.'+e);
+
+const RC={R:'var(--R)',E:'var(--E)',L:'var(--L)',M:'var(--M)'};
+const ELEMS=['fire','water','wind','light','dark'];
+const BEATS={fire:'wind',wind:'water',water:'fire',light:'dark',dark:'light'};
+const H=[
+ ['ren','Ren','Ronin Blade','R','wind',700,46,30,'Crescent Cut!',4.5],
+ ['mika','Mika','Sakura Miko','E','light',540,40,150,'Sakura Seal!',3.5],
+ ['taro','Taro','Iron Fist Monk','R','fire',950,34,26,'Quake Palm!',3],
+ ['kai','Kai','Storm Archer','R','wind',580,30,175,'Arrow Storm!',3.2],
+ ['yuki','Yuki','Frost Witch','L','water',660,58,160,'Glacier Bloom!',4],
+ ['kuro','Kuro','Night Reaper','M','dark',980,95,34,'Night Reaper!',6],
+ ['goro','Goro','Tide Breaker','R','water',1000,32,26,'Tidal Crash!',3],
+ ['aka','Aka','Ember Shinobi','R','fire',640,40,30,'Blaze Pillar!',3.8],
+ ['sora','Sora','Gale Sage','E','wind',560,44,155,'Tempest!',3.4],
+ ['rin','Rin','Shade Archer','E','dark',560,38,170,'Shadow Bind!',2.8],
+ ['hikari','Hikari','Dawn Priestess','L','light',720,36,150,'Dawn Blessing!',1.6],
+ ['ryu','Ryu','Dragon Shogun','M','fire',1050,100,32,'Dragon Meteor!',6.2]
+].map(([id,n,t,r,e,hp,atk,rg,sk,m])=>({id,n,t,r,e,hp,atk,rg,sk,m}));
+const MAX={hp:1050,atk:100,rg:175};
+const mintable=h=>h.r!=='R';
+const TIERS='RELM';   // Rare, Epic, Legendary, Mythic: the order of the hero cards
+/* foes: name, element, HP, attack, world, boss */
+const F={ninja:['Ninja','dark',110,12,1],brute:['Oni Brute','fire',230,18,1],ghost:['Yurei','dark',95,14,1],skull:['Onibi Skull','fire',75,21,1],slime:['Slime','water',170,10,1],boss:['Mr. Tortol','dark',2600,42,1,1],
+ kappa:['Kappa','water',150,9,2],tengu:['Tengu','wind',120,16,2],frog:['Kaeru','water',160,13,2],tlord:['Tengu Lord','wind',2800,46,2,1],
+ guard:['Oni Guard','fire',260,20,3],bomber:['Bakudan','fire',90,12,3],shogun:['Demon Shogun','dark',3200,52,3,1]};
+const W=[['Sakura District','bg-1',['ninja','brute','ghost','skull','slime'],'boss'],
+ ['Bamboo Forest','bg-2',['ninja','tengu','kappa','frog','ghost'],'tlord'],
+ ['Oni Fortress','bg-3',['guard','bomber','brute','skull','ninja'],'shogun']];
+const $=id=>document.getElementById(id);
+const icon=e=>`<img src="assets/ui/i-${e}.png" alt="">`;
+const spr=(id,s,cls='')=>`<div class="spr ${cls}" style="--img:url(assets/chars/${id}.png);--s:${s}" aria-hidden="true"></div>`;
+const frame=r=>`url(assets/ui/f-mcard-${r}.png)`;
+let sel='kuro',pose='idle',filt='all';
+
+/* X and Discord links in the hero corner and the footer */
+function social(){document.querySelectorAll('[data-social]').forEach(a=>{
+  const url=SOCIAL[a.dataset.social];
+  if(url){a.href=url;a.target='_blank';a.rel='noopener';}
+  else{a.title=t('soon');a.setAttribute('aria-disabled','true');}
+});}
+
+/* roster */
+function roster(){
+  $('grid').innerHTML=[...H].sort((a,b)=>TIERS.indexOf(a.r)-TIERS.indexOf(b.r)).map(h=>`<button class="card" data-id="${h.id}" data-e="${h.e}" style="--frame:${frame(h.r)}" aria-label="${t(mintable(h)?'card.mint':'card',{name:h.n,rarity:rar(h.r),element:elem(h.e)})}">${mintable(h)?`<span class="mint" title="${t('tag.mint')}">${icon('token')}</span>`:''}${spr(h.id,2)}<span class="nm">${icon(h.e)}${h.n.toUpperCase()}</span><small>${h.t}</small></button>`).join('');
+  $('chips').innerHTML=['all',...ELEMS].map(k=>`<button class="chip" data-f="${k}" aria-pressed="${k===filt}">${k==='all'?t('all'):icon(k)+elem(k)}</button>`).join('');
+  document.querySelectorAll('#grid .card').forEach(c=>c.hidden=filt!=='all'&&c.dataset.e!==filt);
+  detail();
+}
+function detail(){
+  const h=H.find(x=>x.id===sel);
+  const row=(l,v,max,bc)=>`<div class="stat"><span>${l}</span><div class="bar"><i style="width:${Math.round(v/max*100)}%;--bc:${bc}"></i></div><b>${v}</b></div>`;
+  $('detail').style.setProperty('--rc',RC[h.r]);
+  $('detail').innerHTML=`<div class="stage">${spr(h.id,4,pose==='idle'?'':pose)}</div>
+   <div class="dname"><h3>${h.n.toUpperCase()}</h3><span class="tag">${up(rar(h.r))}</span>${mintable(h)?`<span class="tag mint">${up(t('tag.mint'))}</span>`:''}</div>
+   <p class="sub">${h.t} · ${icon(h.e).replace('alt=""','alt="" style="width:14px;vertical-align:-2px"')} ${elem(h.e)} · ${t(h.rg<60?'melee':'ranged')}</p>
+   <div class="poses" role="group" aria-label="${t('aria.anim')}">${['idle','walk','atk'].map(p=>`<button data-p="${p}" aria-pressed="${p===pose}">${t('pose.'+p)}</button>`).join('')}</div>
+   ${row(t('stat.hp'),h.hp,MAX.hp,'var(--wind)')}${row(t('stat.atk'),h.atk,MAX.atk,'var(--moon)')}${row(t('stat.rg'),h.rg,MAX.rg,'var(--water)')}
+   <div class="skill"><span class="px">${h.sk.toUpperCase()}</span>${t('skill',{m:h.m.toLocaleString(LANG),el:`<span style="color:var(--${BEATS[h.e]})">${elem(BEATS[h.e])}</span>`})} ${t(mintable(h)?'skill.mint':'skill.rare')}</div>`;
+  document.querySelectorAll('#grid .card').forEach(b=>b.setAttribute('aria-current',b.dataset.id===sel));
+}
+function pick(id,scroll){sel=id;pose='atk';detail();clearTimeout(detail.t);
+  detail.t=setTimeout(()=>{if(pose==='atk'){pose='idle';detail();}},1500);
+  if(scroll)$(innerWidth<=980?'detail':'heroes').scrollIntoView({block:'start'});}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)pick(b.dataset.id,innerWidth<=980);});
+$('detail').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;clearTimeout(detail.t);pose=b.dataset.p;detail();});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filt=b.dataset.f;
+  document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  document.querySelectorAll('#grid .card').forEach(c=>c.hidden=filt!=='all'&&c.dataset.e!==filt);});
+
+function cycle(){
+  $('cycle').innerHTML=['fire','wind','water'].map((e,i)=>`<span class="el" style="--c:var(--${e})">${icon(e)}${elem(e)}</span><span class="arrow">${i<2?'▶':'↺'}</span>`).join('')+
+   `<span class="sep"></span><span class="el" style="--c:var(--light)">${icon('light')}${elem('light')}</span><span class="arrow">◀▶</span><span class="el" style="--c:var(--dark)">${icon('dark')}${elem('dark')}</span>`;
+}
+
+/* the trailer frame: empty until TRAILER is set at the top of this script */
+function trailer(){const tv=$('tv');
+  if(!TRAILER){delete tv.dataset.src;tv.innerHTML=`<div class="empty"><img src="assets/ui/i-play.png" alt="">${up(t('soon'))}</div>`;return;}
+  if(tv.dataset.src===TRAILER)return;   // already playing: a language switch must not restart it
+  tv.dataset.src=TRAILER;
+  const yt=TRAILER.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);
+  tv.innerHTML=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="Pixeloria trailer" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>`
+    :`<video src="${TRAILER}"${TRAILER_POSTER?` poster="${TRAILER_POSTER}"`:''} controls playsinline preload="metadata"></video>`;
+}
+
+/* worlds carousel */
+const rail=$('rail');
+function worlds(){
+  rail.innerHTML=W.map(([n,bg,pool,boss],i)=>`<article class="world"><div class="shot" style="background-image:url(assets/${bg}.png)" role="img" aria-label="${n}"><span class="nm">${n}</span></div>
+   <div class="body"><p style="margin:0 0 6px">${t('w.'+i)}</p>${t('boss')}: <b style="color:var(--M)">${F[boss][0]}</b><div class="pool">${pool.map(p=>`<span title="${F[p][0]}">${spr(p,1,'flip')}</span>`).join('')}</div></div></article>`).join('');
+  arws();
+}
+const step=d=>{const c=rail.querySelector('.world');rail.scrollBy({left:d*(c.offsetWidth+20),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
+$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}if(e.key==='ArrowRight'){e.preventDefault();step(1);}});
+const arws=()=>{const max=rail.scrollWidth-rail.clientWidth;$('prev').disabled=rail.scrollLeft<4;$('next').disabled=rail.scrollLeft>max-4;};
+rail.addEventListener('scroll',arws,{passive:true});const railRO=new ResizeObserver(arws);railRO.observe(rail);
+
+function beasts(){
+  const foes=Object.entries(F).filter(([,f])=>!f[5]),bosses=Object.entries(F).filter(([,f])=>f[5]);
+  $('bosses').innerHTML=bosses.map(([id,[n,e,hp,atk,w]])=>`<article class="bossc"><div class="stage" style="--rc:var(--M)">${spr(id,3,'flip')}</div>
+   <div class="bb"><span class="tag" style="--rc:var(--M)">${up(t('world',{n:w}))}</span><h4 class="px">${icon(e)}${n.toUpperCase()}</h4>
+   <div class="nums"><span>HP ${hp.toLocaleString(LANG)}</span> · <span>ATK ${atk}</span></div><p>${t('f.'+id)}</p></div></article>`).join('');
+  $('beasts').innerHTML=foes.map(([id,[n,e,hp,atk,w]])=>`<div class="beast">${spr(id,1.5,'flip')}<div><span class="px">${icon(e)}${n.toUpperCase()}</span><div class="nums"><span>HP ${hp.toLocaleString(LANG)}</span> · <span>ATK ${atk}</span> · <span>${t('world',{n:w})}</span></div><p>${t('f.'+id)}</p></div></div>`).join('');
+}
+function render(){
+  document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=t(el.dataset.t);});
+  document.querySelectorAll('[data-ta]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.ta));});
+  social();roster();cycle();trailer();worlds();beasts();langUI();
+  if(!play.hidden)wallets();
+}
+
+/* language picker */
+const langBtn=$('langBtn'),langList=$('langList');
+langList.innerHTML=LANGS.map(([c,n])=>`<li><button type="button" data-lang="${c}" lang="${c}"><span class="lf"><img src="assets/ui/flag-${c}.png" alt="">${n}</span></button></li>`).join('');
+function langUI(){const cur=LANGS.find(l=>l[0]===LANG);$('langFlag').src=`assets/ui/flag-${LANG}-mini.png`;
+  langBtn.setAttribute('aria-label',`${t('aria.lang')}: ${cur[1]}`);
+  langList.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-current',b.dataset.lang===LANG));}
+const openLang=o=>{langList.hidden=!o;langBtn.setAttribute('aria-expanded',o);};
+async function setLang(code,save){
+  const my=setLang.n=(setLang.n||0)+1;
+  if(!LANGS.some(l=>l[0]===code))code='en';
+  let d={};
+  if(code!=='en'){try{const r=await fetch(`lang/${code}.json`);if(!r.ok)throw new Error(r.status);d=await r.json();}catch(err){code='en';d={};}}
+  if(my!==setLang.n)return;
+  LANG=code;DICT=d;document.documentElement.lang=code;
+  if(save)try{localStorage.setItem('ph-lang',code);}catch(err){}
+  render();
+}
+langBtn.addEventListener('click',()=>openLang(langList.hidden));
+langList.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;openLang(false);langBtn.focus();setLang(b.dataset.lang,true);});
+document.addEventListener('click',e=>{if(!langList.hidden&&!e.target.closest('.lang'))openLang(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!langList.hidden){openLang(false);langBtn.focus();}});
+
+/* PLAY: Play for Free asks for a Solana wallet first (Phantom, Solflare or Backpack), then plays the intro
+   (assets/play-intro.mp4, made in Pixelorama: trailer/pxo/play-intro.pxo) and opens the game. Connecting only
+   reads the wallet's public address; nothing is signed or sent. The address stays in this browser as
+   'pixeloria.wallet', and the game sends anyone without one back here (index.html#play opens this window). */
+const WALLETS=[
+ ['phantom','Phantom',()=>window.phantom?.solana?.isPhantom?window.phantom.solana:window.solana?.isPhantom?window.solana:null,
+  'https://phantom.com/download',u=>`https://phantom.app/ul/browse/${encodeURIComponent(u)}?ref=${encodeURIComponent(location.origin)}`],
+ ['solflare','Solflare',()=>window.solflare?.isSolflare?window.solflare:null,
+  'https://solflare.com/download',u=>`https://solflare.com/ul/v1/browse/${encodeURIComponent(u)}?ref=${encodeURIComponent(location.origin)}`],
+ ['backpack','Backpack',()=>window.backpack?.isBackpack?window.backpack:null,'https://backpack.app/downloads',null]];
+const play=$('play'),wlist=$('wlist'),wmsg=$('wmsg'),introV=$('introV');
+let playFrom=null,busy=false;
+/* a wallet in this browser: Connect. None, on a phone: open this page inside the wallet's app. Else: Install */
+function wallets(){const here=location.origin+location.pathname+'#play',phone=matchMedia('(pointer:coarse)').matches;
+  wlist.innerHTML=WALLETS.map(([id,name,get,dl,deep])=>WALLET_DEMO||get()?`<button type="button" class="wrow" data-w="${id}"><span>${name}</span><b>${up(t('w.connect'))}</b></button>`
+    :phone&&deep?`<a class="wrow" href="${deep(here)}"><span>${name}</span><b>${up(t('w.open'))}</b></a>`
+    :`<a class="wrow off" href="${dl}" target="_blank" rel="noopener"><span>${name}</span><b>${up(t('w.get'))}</b></a>`).join('');}
+function say(s,cls){wmsg.textContent=s;wmsg.className='wmsg'+(cls?' '+cls:'');}
+function openPlay(){if(busy)return;playFrom=document.activeElement;say('');wallets();introV.preload='auto';
+  play.hidden=false;document.body.classList.add('noscroll');(wlist.querySelector('.wrow')||$('playX')).focus();}
+function closePlay(){if(busy)return;play.hidden=true;document.body.classList.remove('noscroll');
+  if(location.hash==='#play')history.replaceState(null,'',location.pathname+location.search);playFrom?.focus?.();}
+document.querySelectorAll('a[href="#play"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPlay();}));
+$('playX').addEventListener('click',closePlay);
+play.addEventListener('click',e=>{if(e.target===play)closePlay();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!play.hidden)closePlay();});
+wlist.addEventListener('click',async e=>{const b=e.target.closest('button[data-w]');if(!b||busy)return;
+  const [,name,get]=WALLETS.find(w=>w[0]===b.dataset.w);
+  if(WALLET_DEMO){busy=true;b.classList.add('wait');say(t('w.waitd',{w:name}));
+    setTimeout(()=>{connected(DEMO_ADDR,name+' (demo)',t('w.okd',{a:DEMO_ADDR.slice(0,4)+'…'+DEMO_ADDR.slice(-4)}));},800);return;}
+  const p=get();if(!p){wallets();return;}
+  busy=true;b.classList.add('wait');say(t('w.wait',{w:name}));
+  try{const r=await p.connect();const key=String((r&&r.publicKey)||p.publicKey||'');if(!key)throw new Error('no key');
+    connected(key,name,t('w.ok',{a:key.slice(0,4)+'…'+key.slice(-4)}));}
+  catch(err){busy=false;b.classList.remove('wait');say(t('w.no'),'bad');}});
+/* the demo address reads 7XF3..9CQA, the game's own demo wallet */
+const DEMO_ADDR='7XF3demo9CQA';
+function connected(key,name,msg){
+  try{localStorage.setItem('pixeloria.wallet',key);localStorage.setItem('pixeloria.walletName',name);}catch(err){}
+  say(msg,'ok');setTimeout(intro,700);}
+/* the intro, then the game; a video that will not play never keeps anyone from the game */
+function intro(){const box=$('intro');let gone=false;const go=()=>{if(gone)return;gone=true;location.href='game/index.html';};
+  play.hidden=true;box.hidden=false;introV.onended=go;introV.onerror=go;introV.currentTime=0;
+  introV.play().catch(go);setTimeout(go,9000);}
+if(WALLET_DEMO)$('wp').dataset.t='w.pd';
+if(location.hash==='#play')openPlay();
+
+/* start in the saved language, else the browser's first language we have, else English */
+let first='';
+try{first=localStorage.getItem('ph-lang')||'';}catch(err){}
+if(!first){const map={en:'en',pt:'pt',es:'es',fil:'fil',tl:'fil',tr:'tr',id:'id',in:'id'};
+  for(const l of navigator.languages||[navigator.language||'en']){const c=map[String(l).toLowerCase().split('-')[0]];if(c){first=c;break;}}}
+render();
+if(first&&first!=='en')setLang(first);
+
+/* the homepage background: an 8-frame sheet (drifting petals) exported by Pixelorama from art/keyart.pxo */
+const cv=$('scene'),g=cv.getContext('2d'),img=new Image();let fr=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
+  if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);}
+  if(!img.complete||!img.naturalWidth)return;
+  const narrow=cv.width<cv.height*1.2;
+  /* wide: cover the box. Narrow (phones): fit 300 px of the scene across, centred,
+     on the floor of the box, and fill the sky above it with the scene's top colour */
+  const s=narrow?cv.width/300:Math.max(cv.width/480,cv.height/270),w=480*s,h=270*s;
+  const x=narrow?Math.min(0,Math.max(cv.width-w,cv.width/2-240*s)):(cv.width-w)/2;
+  g.imageSmoothingEnabled=false;g.fillStyle='#100308';g.fillRect(0,0,cv.width,cv.height);
+  g.drawImage(img,fr*480,0,480,270,x,cv.height-h,w,h);}
+img.onload=()=>{draw();if(!still)setInterval(()=>{fr=(fr+1)%8;draw();},160);};
+img.src='assets/keyart.png';
+const sceneRO=new ResizeObserver(draw);sceneRO.observe(cv);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIXELORIA Wiki</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffd84a;--ink:#0e0716;--txt:#e8e2ff;--mut:#9a92c8;--R:#4ea8ff;--E:#b36bff;--L:#ffc93c;--M:#ff3d6e;--fire:#ff7a3d;--water:#5ab8ff;--wind:#7dffb0;--light:#ffe27a;--dark:#c77dff;--ok:#7dff8a;--cy:#5ad8ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#0d0608;color:var(--txt);font-family:'VT323',monospace;font-size:22px;line-height:1.25}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 20% 0%,#2a1440 0,transparent 55%),radial-gradient(ellipse at 90% 100%,#14203f 0,transparent 55%),#0d0608}
+img,.spr,.aura,.ico{image-rendering:pixelated}
+a{color:var(--cy)}
+b,strong{color:#fff;font-weight:normal}
+.px{font-family:'Press Start 2P',monospace}
+.sk{font-family:'Silkscreen',monospace}
+.ol{text-shadow:2px 0 var(--ink),-2px 0 var(--ink),0 2px var(--ink),0 -2px var(--ink),2px 2px var(--ink),-2px 2px var(--ink),2px -2px var(--ink),-2px -2px var(--ink)}
+.pnl{border:12px solid transparent;border-image:url(sprites/ui/f-panel.png) 6 fill/12px}
+.inset{border:4px solid transparent;border-image:url(sprites/ui/f-inset.png) 2 fill/4px;background-clip:padding-box}
+.ico{width:24px;height:24px;vertical-align:-4px}
+.ico.b{width:32px;height:32px;vertical-align:-8px}
+.R{color:var(--R)}.E{color:var(--E)}.L{color:var(--L)}.M{color:var(--M)}
+.fire{color:var(--fire)}.water{color:var(--water)}.wind{color:var(--wind)}.light{color:var(--light)}.dark{color:var(--dark)}
+.g{color:var(--gold)}.ok{color:var(--ok)}.bad{color:#ff6b6b}.cy{color:var(--cy)}.mut{color:var(--mut)}
+/* banner */
+.top{position:relative;height:420px;overflow:hidden;background:url(sprites/bg-1.png) center 62%/cover;border-bottom:6px solid #2a1d4a}
+.top:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,6,8,.15),rgba(13,6,8,.1) 55%,rgba(13,6,8,.85))}
+.ttl{position:absolute;left:0;right:0;top:34px;text-align:center;z-index:3}
+.ttl h1{margin:0;font-family:'Press Start 2P',monospace;font-size:18px;line-height:24px;color:var(--gold);letter-spacing:2px}
+/* the official PIXELORIA logo (the website's logo sheet: 24 frames of 136x46) */
+.brand{--s:3;display:block;width:calc(136px*var(--s));height:calc(46px*var(--s));margin:0 auto;background:url(assets/logo-anim.png) 0 0/calc(3264px*var(--s)) 100% no-repeat;image-rendering:pixelated;animation:brand 2s steps(24) infinite}
+@keyframes brand{to{background-position-x:calc(-3264px*var(--s))}}
+.backhome{position:absolute;left:18px;top:18px;z-index:4;display:inline-flex;align-items:center;gap:10px;padding:10px 14px;font:12px 'Press Start 2P',monospace;color:var(--gold);text-decoration:none;background:rgba(14,7,22,.72);border:3px solid var(--gold);box-shadow:0 0 0 3px var(--ink)}
+.backhome img{width:18px;height:18px;image-rendering:pixelated}
+.backhome:hover{background:var(--gold);color:var(--ink)}
+.backhome:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.brand{animation:none}}
+.ttl h1 small{display:block;font-size:18px;color:#fff;margin-top:8px;letter-spacing:6px}
+.ttl p{margin:14px 0 0;font-family:'Silkscreen',monospace;font-size:16px;color:#ffe8f4}
+.stage{position:absolute;left:50%;bottom:26px;width:1000px;height:170px;transform:translateX(-50%);z-index:2}
+.stage .u{position:absolute;bottom:0}
+.petal{position:absolute;top:-12px;width:6px;height:6px;background:#ffb3d1;z-index:2;animation:fall linear infinite;box-shadow:2px 2px 0 #ff7eb6}
+@keyframes fall{to{transform:translate(-160px,420px) rotate(260deg)}}
+/* sprites (Pixelorama sheets: 11 frames of 60x48: idle 0-3, walk 4-7, wind-up, strike, recover) */
+.spr{width:180px;height:144px;background-size:1100% 100%;background-repeat:no-repeat;animation:idle 1.6s steps(1,end) infinite}
+.spr.s2{width:120px;height:96px}.spr.s4{width:240px;height:192px}
+.spr.flip{transform:scaleX(-1)}
+.spr:hover,.spr.atk,.hc:hover .spr{animation:atk .7s steps(1,end) infinite}
+.spr.walk{animation:walk .6s steps(1,end) infinite}
+
+@keyframes idle{0%{background-position-x:0%}25%{background-position-x:10%}50%{background-position-x:20%}75%{background-position-x:30%}}
+
+@keyframes atk{0%{background-position-x:80%}35%{background-position-x:90%}60%{background-position-x:100%}85%{background-position-x:0%}}
+@keyframes walk{0%{background-position-x:40%}25%{background-position-x:50%}50%{background-position-x:60%}75%{background-position-x:70%}100%{background-position-x:40%}}
+.aura{position:absolute;width:240px;height:312px;background-size:800% 100%;animation:aur .8s steps(8) infinite}
+@keyframes aur{to{background-position-x:114.2857%}}
+.farmart{width:128px;height:128px;flex:none;background:url(sprites/ui/b-farm.png) 0 0/800% 100%;animation:aur 1s steps(8) infinite;image-rendering:pixelated}
+.logo{width:128px;height:128px;background:url(sprites/token/15-bluefire-shard-frames.png) 0 0/1200% 100%;animation:logo 1.1s steps(12) infinite;image-rendering:pixelated;flex:none}
+@keyframes logo{to{background-position-x:109.0909%}}
+/* layout */
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;max-width:1320px;margin:0 auto;padding:26px 20px 60px}
+nav{position:sticky;top:14px;align-self:start;max-height:calc(100vh - 28px);overflow:auto;padding:10px 8px 12px;scrollbar-width:thin}
+nav .srch{width:100%;margin:0 0 10px;padding:6px 8px;font:18px 'Silkscreen',monospace;color:#fff;background:#181232;border:4px solid #3b3477;outline:none}
+nav .srch:focus{border-color:var(--gold)}
+nav .grp{font:12px 'Press Start 2P',monospace;color:var(--mut);margin:12px 6px 6px}
+nav a{display:flex;align-items:center;gap:8px;padding:5px 8px;font:16px 'Silkscreen',monospace;color:#fff;text-decoration:none;border:3px solid transparent}
+nav a:hover{background:#2a2360}
+nav a.on{border-color:var(--gold);background:#2a2360;color:var(--gold)}
+nav a img{width:24px;height:24px;image-rendering:pixelated;flex:none}
+#nores{display:none;font:16px 'Silkscreen',monospace;color:#ff9a3d;padding:6px}
+section{margin:0 0 30px;padding:18px 24px 22px;scroll-margin-top:16px}
+section.hide{display:none}
+h2{margin:0 0 14px;font:22px/34px 'Press Start 2P',monospace;color:var(--gold);display:flex;align-items:center;gap:12px}
+h2 img{width:32px;height:32px}
+h3{margin:20px 0 8px;font:20px 'Silkscreen',monospace;font-weight:700;color:var(--cy)}
+p{margin:8px 0}
+ul{margin:6px 0;padding-left:26px}li{margin:3px 0}
+.lead{font-size:24px;color:#fff}
+.note{margin:12px 0;padding:10px 14px;background:#251b49;border-left:6px solid var(--gold)}
+.note.warn{border-color:#ff9a3d;background:#2c1a26}
+.note.demo{border-color:var(--cy);background:#14223f}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{padding:12px 14px;background:#181232}
+.box h4{margin:0 0 6px;font:16px 'Press Start 2P',monospace;line-height:24px}
+table{width:100%;border-collapse:collapse;font:15px/20px 'Silkscreen',monospace;margin:8px 0}
+th{background:#2a2360;color:var(--gold);text-align:left;padding:7px 10px;font-weight:400}
+td{padding:6px 10px;border-bottom:2px solid #241c4a;vertical-align:top}
+tr:hover td{background:#1c1640}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tbl{overflow-x:auto}
+.shot{position:relative;margin:10px 0}
+.shot img{width:100%;display:block;border:4px solid #3b3477}
+.cap{font:14px 'Silkscreen',monospace;color:var(--mut);margin-top:4px}
+.pin{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--gold);color:var(--ink);font:10px/24px 'Press Start 2P',monospace;text-align:center;box-shadow:0 0 0 3px var(--ink),0 0 12px var(--gold);animation:pin 1.4s ease-in-out infinite}
+@keyframes pin{50%{transform:scale(1.15)}}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 18px;font:15px/22px 'Silkscreen',monospace}
+.legend b{display:inline-block;min-width:30px;color:var(--gold);font-family:'Press Start 2P',monospace;font-size:12px}
+.loop{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:10px 0}
+.loop .st{flex:1 1 150px;padding:12px;background:#181232;text-align:center;font:15px 'Silkscreen',monospace}
+.loop .st img{width:48px;height:48px;display:block;margin:0 auto 6px;image-rendering:pixelated}
+.loop .st b{display:block;font:13px 'Press Start 2P',monospace;color:var(--gold);margin-bottom:6px}
+.loop .ar{align-self:center;font:20px 'Press Start 2P',monospace;color:var(--gold)}
+/* hero + enemy cards */
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.flt button{font:15px 'Silkscreen',monospace;color:#fff;background:#2a2360;border:4px solid #3b3477;padding:4px 12px;cursor:pointer}
+.flt button.on{border-color:var(--gold);color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.hc{background:#181232;border:4px solid var(--c);box-shadow:0 0 0 3px var(--ink);position:relative}
+.hc .tag{position:absolute;right:6px;top:6px;font:11px 'Press Start 2P',monospace;padding:5px 6px;background:var(--c);color:var(--ink)}
+.hc .st{position:relative;height:230px;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--c) 30%,transparent) 0,transparent 60%),linear-gradient(#211a46,#110c26)}
+.hc .st:after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:#2a1d14;border-top:3px solid #4a3424}
+.hc .st .spr{position:absolute;left:calc(50% - 75px);bottom:9px;z-index:2}
+.hc .st .aura{left:calc(50% - 120px);bottom:0;z-index:1}
+.hc .st .aura.f{z-index:3}
+.hc .bd{padding:10px 12px 12px}
+.hc .nm{font:16px 'Press Start 2P',monospace;line-height:22px}
+.hc .tt{font:14px 'Silkscreen',monospace;color:var(--mut)}
+.hc .row{display:flex;flex-wrap:wrap;gap:4px 14px;font:14px 'Silkscreen',monospace;margin:6px 0}
+.hc .skl{margin-top:8px;padding:8px 10px;background:#221a4a;font-size:20px;line-height:1.15}
+.hc .skl .px{font-size:11px;color:var(--gold);display:block;margin-bottom:4px}
+.bar{height:8px;background:#0e0716;border:2px solid #0e0716;margin:2px 0 6px}.bar i{display:block;height:100%}
+.ec .st{height:220px}
+.ec .st .spr{left:calc(50% - 90px)}
+.ec .st .spr.s4{left:calc(50% - 120px);bottom:0}
+.wc{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.wc .w{background:#181232;border:4px solid #3b3477}
+.wc .w .im{height:150px;background-size:cover;background-position:center 65%;image-rendering:pixelated;border-bottom:4px solid #3b3477}
+.wc .w .bd{padding:10px 12px}
+/* calculators */
+.calc{padding:14px;background:#14102e;margin:12px 0}
+.calc label{font:15px 'Silkscreen',monospace;display:inline-flex;align-items:center;gap:8px;margin:4px 16px 4px 0}
+.calc input[type=number],.calc select{width:90px;font:18px 'Silkscreen',monospace;color:#fff;background:#221a4a;border:3px solid #3b3477;padding:2px 6px}
+.calc input[type=range]{width:180px;accent-color:var(--gold)}
+.calc .out{margin-top:10px;font:15px/24px 'Silkscreen',monospace}
+.calc .out b{font-family:'Press Start 2P',monospace;font-size:14px;color:var(--gold)}
+.big{font:28px 'Press Start 2P',monospace;color:var(--gold)}
+svg text{font-family:'Silkscreen',monospace}
+.flow{width:100%;height:auto;display:block;background:#120d28;border:4px solid #3b3477}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font:15px 'Silkscreen',monospace}
+.kv span:nth-child(odd){color:var(--mut)}
+.toTop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;background:#3a3480;border:4px solid #0e0716;color:#fff;font:16px 'Press Start 2P',monospace;cursor:pointer;display:none;z-index:9}
+.toTop.on{display:block}
+footer{text-align:center;font:14px 'Silkscreen',monospace;color:var(--mut);padding:0 0 30px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}nav{position:relative;max-height:none}.ttl{top:62px}.brand{--s:2}.backhome{left:12px;top:12px;padding:8px 10px;font-size:10px}.stage{transform:translateX(-50%) scale(.6);transform-origin:50% 100%}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="backhome" href="index.html"><img src="sprites/ui/s-left.png" alt="">Back to Home</a>
+  <div class="ttl ol">
+    <h1><span class="brand" role="img" aria-label="PIXELORIA"></span><small>THE OFFICIAL WIKI</small></h1>
+    <p>Heroes, monsters, MAGIC FIRE and everything in between</p>
+  </div>
+  <div class="stage" id="banner"></div>
+</header>
+
+<div class="wrap">
+<nav class="pnl" id="nav">
+  <input class="srch" id="q" type="search" placeholder="SEARCH THE WIKI..." aria-label="Search the wiki">
+  <div id="nores">No page matches that.</div>
+  <div class="grp">START</div>
+  <a href="#overview"><img src="sprites/ui/i-star.png" alt="">Overview</a>
+  <a href="#start"><img src="sprites/ui/i-play.png" alt="">Getting started</a>
+  <a href="#hud"><img src="sprites/ui/i-gear.png" alt="">The screen</a>
+  <div class="grp">BATTLE</div>
+  <a href="#battle"><img src="sprites/ui/i-sword.png" alt="">How battles work</a>
+  <a href="#elements"><img src="sprites/ui/i-fire.png" alt="">Elements</a>
+  <a href="#worlds"><img src="sprites/ui/i-sun.png" alt="">Worlds &amp; stages</a>
+  <a href="#bestiary"><img src="sprites/ui/i-skull.png" alt="">Bestiary</a>
+  <div class="grp">HEROES</div>
+  <a href="#heroes"><img src="sprites/ui/i-heroes.png" alt="">All heroes</a>
+  <a href="#growth"><img src="sprites/ui/i-plus.png" alt="">Hero growth</a>
+  <a href="#summon"><img src="sprites/ui/i-moon.png" alt="">Summon &amp; pity</a>
+  <a href="#shards"><img src="sprites/ui/i-shard.png" alt="">Shards</a>
+  <div class="grp">SHOP</div>
+  <a href="#shop"><img src="sprites/ui/i-shop.png" alt="">Shop &amp; boosts</a>
+  <a href="#premium"><img src="sprites/ui/i-crown.png" alt="">Premium pass</a>
+  <a href="#offline"><img src="sprites/ui/i-farm.png" alt="">Offline farm</a>
+  <div class="grp">ECOSYSTEM</div>
+  <a href="#token"><img src="sprites/token/magicfire-token-64.png" alt="">MAGIC FIRE token</a>
+  <a href="#economy"><img src="sprites/ui/i-bank.png" alt="">How the economy works</a>
+  <a href="#balances"><img src="sprites/ui/i-lock.png" alt="">Your balances</a>
+  <a href="#market"><img src="sprites/ui/i-market.png" alt="">Marketplace</a>
+  <a href="#wallet"><img src="sprites/ui/i-wallet.png" alt="">Wallet &amp; withdraw</a>
+  <div class="grp">MORE</div>
+  <a href="#numbers"><img src="sprites/ui/i-chart.png" alt="">All the numbers</a>
+  <a href="#faq"><img src="sprites/ui/i-question.png" alt="">FAQ &amp; tips</a>
+</nav>
+
+<main id="main">
+
+<section class="pnl" id="overview">
+  <h2><img src="sprites/ui/i-star.png" alt="">OVERVIEW</h2>
+  <p class="lead">PIXELORIA is a pixel <b>auto-battler</b> set in a moonlit Japan full of monsters. Your team of up to 4 heroes fights on its own; you build the team, power it up and climb through 3 worlds.</p>
+  <p>Every enemy you beat drops <b class="g">⚡ MAGIC FIRE</b> ($MAGIC), the one currency of the game. You spend it to level up and summon heroes, or take it out to your wallet. All of it comes from one shared <b>Reward Pool</b>, and everything players spend goes back into it.</p>
+  <h3>The core loop</h3>
+  <div class="loop">
+    <div class="st"><img src="sprites/ui/i-sword.png" alt=""><b>FIGHT</b>Your team clears waves of monsters by itself</div><div class="ar">&gt;</div>
+    <div class="st"><img src="sprites/token/magicfire-token-64.png" alt=""><b>EARN</b>Every kill and wave pays MAGIC FIRE</div><div class="ar">&gt;</div>
+    <div class="st"><img src="sprites/ui/i-heroes.png" alt=""><b>GROW</b>Level up, summon, star up, ascend</div><div class="ar">&gt;</div>
+    <div class="st"><img src="sprites/ui/i-sun.png" alt=""><b>CLIMB</b>Stronger stages pay more and drop more Shards</div>
+  </div>
+  <div class="cols">
+    <div class="box inset"><h4 class="g">12 HEROES</h4>4 rarities, 5 elements, each with a unique skill.</div>
+    <div class="box inset"><h4 class="g">3 WORLDS</h4>30 stages, 150 waves, 3 bosses, 14 kinds of monsters.</div>
+    <div class="box inset"><h4 class="g">1 TOKEN</h4>MAGIC FIRE: earned in battle, spent in game, or withdrawn.</div>
+  </div>
+  <div class="note demo"><b class="cy">THIS IS A DEMO.</b> The wallet, SOL payments and $MAGIC are simulated: no real money or crypto moves anywhere. Your progress is saved in your browser.</div>
+</section>
+
+<section class="pnl" id="start">
+  <h2><img src="sprites/ui/i-play.png" alt="">GETTING STARTED</h2>
+  <ul>
+    <li>A new game gives you <b>one free RARE hero</b>, picked at random, and no MAGIC FIRE.</li>
+    <li>A short <b>video tutorial</b> plays the first time: 9 chapters, each taught by a hero. Watch it again any time with the <img class="ico" src="sprites/ui/i-question.png" alt=""> button.</li>
+    <li>Your hero starts fighting right away. Let it farm MAGIC FIRE, then spend it in <b>HEROES</b> to level up.</li>
+    <li>Save up <b>200,000</b> for a summon to get more heroes. <b>World 2 needs 3 heroes</b> in your team and <b>World 3 needs 4</b>.</li>
+    <li>Your progress saves by itself (in this browser). While the game is closed your heroes <b>rest and earn nothing</b>, unless you have <b>OFFLINE FARM</b> from the shop.</li>
+  </ul>
+  <h3>Your first hour, step by step</h3>
+  <ol>
+    <li>Let your hero clear stage 1-1 to 1-5. Each wave pays a little more.</li>
+    <li>Level your hero to about LV 10 (each level costs 500 to ~840 MAGIC FIRE).</li>
+    <li>At LV 20 you hit the level cap. You need a <b>Shard</b> to ASCEND (bosses drop them, or buy one).</li>
+    <li>Save for summons. A x10 summon (2,000,000) always has a LEGEND or better within every 20 pulls.</li>
+    <li>Fill your team to 3 heroes before stage 1-10, or you can't enter World 2.</li>
+  </ol>
+</section>
+
+<section class="pnl" id="hud">
+  <h2><img src="sprites/ui/i-gear.png" alt="">THE SCREEN</h2>
+  <div class="shot"><img src="wiki/hud.png" alt="The battle screen">
+    <div class="pin" style="left:1.46%;top:2.59%">1</div><div class="pin" style="left:6.88%;top:2.59%">2</div><div class="pin" style="left:14.79%;top:2.59%">3</div><div class="pin" style="left:23.13%;top:2.59%">4</div><div class="pin" style="left:27.29%;top:2.59%">5</div><div class="pin" style="left:34.38%;top:2.22%">6</div><div class="pin" style="left:67.71%;top:2.59%">7</div><div class="pin" style="left:67.71%;top:11.48%">8</div><div class="pin" style="left:78.33%;top:11.48%">9</div><div class="pin" style="left:81.25%;top:20.93%">10</div><div class="pin" style="left:1.46%;top:13.7%">11</div><div class="pin" style="left:10.42%;top:79.26%">12</div><div class="pin" style="left:82.29%;top:25.93%">13</div>
+  </div>
+  <div class="legend">
+    <div><b>1</b> PAUSE the battle</div>
+    <div><b>2</b> SPEED 1x / 2x (needs a x2 SPEED pass)</div>
+    <div><b>3</b> AUTO SKILL on / off (needs a pass)</div>
+    <div><b>4</b> Sound and music on / off</div>
+    <div><b>5</b> How to play: replays the video tutorial</div>
+    <div><b>6</b> Stage (world-stage) and its 5 waves, the last is the boss</div>
+    <div><b>7</b> Your MAGIC FIRE and your Shards</div>
+    <div><b>8</b> WALLET: connect (demo) to withdraw</div>
+    <div><b>9</b> REWARD POOL: withdraw, keep in game, pool stats</div>
+    <div><b>10</b> MAGIC FIRE earned today</div>
+    <div><b>11</b> Menu: PREMIUM, STAGE, HEROES, SHOP, MARKET</div>
+    <div><b>12</b> Team cards: HP (green) and ENERGY (blue). Tap a full card to cast its skill</div>
+    <div><b>13</b> Boss name and HP bar</div>
+  </div>
+  <p class="mut">A <img class="ico" src="sprites/ui/s-lock.png" alt=""> lock on SPEED or AUTO means you need a day pass or the Premium pass.</p>
+</section>
+
+<section class="pnl" id="battle">
+  <h2><img src="sprites/ui/i-sword.png" alt="">HOW BATTLES WORK</h2>
+  <p>Battles play by themselves. Monsters walk in from the right; your heroes hold the line in the middle. <b>Melee</b> heroes stand in front and step out to meet enemies, <b>ranged</b> heroes shoot from behind.</p>
+  <h3>Waves and stages</h3>
+  <ul>
+    <li>Every stage has <b>5 waves</b>. Wave 5 is a <b class="bad">BOSS</b> wave: the world's boss plus 2 guards.</li>
+    <li>A normal wave has <b>2 + 0.8 per wave</b> enemies (rounded up), up to 9. World 1 brings in one new kind of monster per wave.</li>
+    <li>Clear a wave: <b>WAVE CLEAR</b> bonus, the whole team heals to full and any K.O. hero stands back up.</li>
+    <li>Enemies grow with the wave number: <b>HP x1.085</b> and <b>ATK x1.06</b> per wave.</li>
+  </ul>
+  <h3>Losing</h3>
+  <p>If every hero is K.O., you lose the wave and <b class="bad">fall back one world, to its stage 1</b>: a loss in World 3 sends you to 2-1, a loss in World 2 to 1-1, a loss in World 1 to 1-1. You can't pick stages on the map: you climb by clearing waves.</p>
+  <p>Cleared <b>3-10</b>? You go back to <b>2-1</b> and climb again.</p>
+  <h3>Energy and skills</h3>
+  <div class="cols">
+    <div class="box inset"><h4 class="cy">ENERGY</h4>+14 per attack, +5 each time the hero is hit. At <b>100</b> the card shines and the skill is ready. Energy carries over between waves.</div>
+    <div class="box inset"><h4 class="g">CASTING</h4>Tap the shining hero card to cast. With <b>AUTO SKILL</b> (day pass or Premium) heroes cast on their own the moment they're full.</div>
+    <div class="box inset"><h4 class="M">SKILL DAMAGE</h4>A skill hits for <b>ATK x its multiplier</b> (x1.6 to x6.2). Many also stun, freeze or heal. See each hero.</div>
+  </div>
+  <h3>Damage numbers</h3>
+  <table><tr><th>Colour</th><th>Meaning</th></tr>
+    <tr><td><b>white</b></td><td>normal hit</td></tr>
+    <tr><td class="g">yellow with !</td><td><b>critical hit</b>: 15% chance, double damage</td></tr>
+    <tr><td style="color:#ff9a3d">orange</td><td>strong element: +30% damage</td></tr>
+    <tr><td style="color:#a0a0b0">grey</td><td>weak element: -20% damage</td></tr>
+    <tr><td class="bad">red (on heroes)</td><td>damage your hero takes</td></tr>
+    <tr><td class="ok">green +</td><td>healing</td></tr></table>
+</section>
+
+<section class="pnl" id="elements">
+  <h2><img src="sprites/ui/i-fire.png" alt="">ELEMENTS</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+    <div style="width:320px;height:224px;background:url(sprites/tut/tut-wheel.png) 100% 0/500% 100%;image-rendering:pixelated;flex:none;position:relative">
+      <img class="ico b" src="sprites/ui/i-fire.png" style="position:absolute;left:144px;top:24px" alt="fire">
+      <img class="ico b" src="sprites/ui/i-wind.png" style="position:absolute;left:244px;top:156px" alt="wind">
+      <img class="ico b" src="sprites/ui/i-water.png" style="position:absolute;left:44px;top:156px" alt="water">
+    </div>
+    <div style="flex:1;min-width:260px">
+      <p>Every hero and every monster has one element.</p>
+      <p><span class="fire">FIRE</span> beats <span class="wind">WIND</span> · <span class="wind">WIND</span> beats <span class="water">WATER</span> · <span class="water">WATER</span> beats <span class="fire">FIRE</span></p>
+      <p><span class="light">LIGHT</span> and <span class="dark">DARK</span> are strong against each other, and neither is weak.</p>
+      <p>Strong: <b class="g">+30%</b> damage. Weak: <b class="mut">-20%</b> damage. This works <b>both ways</b>: monsters hit your heroes harder too when their element wins.</p>
+    </div>
+  </div>
+  <div class="tbl"><table id="elemT"></table></div>
+  <div class="note">Tip: World 1's boss MR. TORTOL is <span class="dark">DARK</span> (bring <span class="light">LIGHT</span>), World 2's TENGU LORD is <span class="wind">WIND</span> (bring <span class="fire">FIRE</span>), World 3's DEMON SHOGUN is <span class="dark">DARK</span> (bring <span class="light">LIGHT</span> or <span class="dark">DARK</span>).</div>
+</section>
+
+<section class="pnl" id="worlds">
+  <h2><img src="sprites/ui/i-sun.png" alt="">WORLDS &amp; STAGES</h2>
+  <p>3 worlds of 10 stages, 5 waves each (150 waves in all). The stage map shows where you are; stage 10 of each world ends with its boss.</p>
+  <div class="wc" id="worldCards"></div>
+  <div class="shot"><img src="wiki/stages.png" alt="The stage map"><div class="cap">The STAGE map: your stage, the boss, the Shard chance and how many heroes each world needs.</div></div>
+  <div class="note warn"><b>Team size rule.</b> If your team is smaller than a world needs, you can't enter it: you are sent back to wave 1 of the last stage before it (1-10 or 2-10). Add heroes in HEROES, then clear it again.</div>
+</section>
+
+<section class="pnl" id="bestiary">
+  <h2><img src="sprites/ui/i-skull.png" alt="">BESTIARY</h2>
+  <p>Base stats at wave 1. Every wave makes them stronger (HP x1.085, ATK x1.06 per wave). <b>Reward</b> is the base MAGIC FIRE weight of a kill (see <a href="#economy">economy</a>).</p>
+  <div class="flt" id="enFlt"></div>
+  <div class="cards" id="enCards"></div>
+</section>
+
+<section class="pnl" id="heroes">
+  <h2><img src="sprites/ui/i-heroes.png" alt="">ALL HEROES</h2>
+  <p>Base stats at LV 1, ★0. <b>Speed</b> is seconds between attacks (lower is faster). Hover a hero to see the attack animation. EPIC, LEGEND and MYTHIC heroes <b>glow</b> in battle with their rarity aura.</p>
+  <div class="flt" id="heroFlt"></div>
+  <div class="cards" id="heroCards"></div>
+  <h3>Compare them</h3>
+  <div class="tbl"><table id="heroT"></table></div>
+</section>
+
+<section class="pnl" id="growth">
+  <h2><img src="sprites/ui/i-plus.png" alt="">HERO GROWTH</h2>
+  <div class="shot"><img src="wiki/heroes.png" alt="The heroes screen"><div class="cap">HEROES: pick a hero, then LEVEL UP, STAR UP or ASCEND. Tap a hero to add it to the team or take it out.</div></div>
+  <p>A hero grows in three ways. They multiply each other:</p>
+  <p class="big" style="font-size:16px;line-height:30px;text-align:center">STATS = BASE x 1.08<sup>LV-1</sup> x (1 + 0.2 x ★) x (1 + 0.1 x ASC)</p>
+  <div class="cols">
+    <div class="box inset"><h4 class="ok">LEVEL 1-100</h4>Costs MAGIC FIRE. <b>+8% HP and ATK</b> per level. The cap is LV 20 and every ASCEND opens 20 more (LV 100 at ASC 4).</div>
+    <div class="box inset"><h4 class="g">★ STAR 0-5</h4>Costs <b>duplicates</b> of the same hero: 1, 2, 3, 4, 5 (15 for ★5). <b>+20% stats</b> each. ★5 = double stats.</div>
+    <div class="box inset"><h4 class="E">ASCEND 0-5</h4>Costs <b>Shards</b>: 1, 2, 3, 4, 5 (15 in all). <b>+10% stats</b> each and +20 level cap (ASC 1-4).</div>
+  </div>
+  <h3>Level cost</h3>
+  <p>Each level costs <b>500 x 1.059<sup>LV-1</sup></b> MAGIC FIRE (never less than 500). The price is fixed: it doesn't change with the pool.</p>
+  <div class="tbl"><table id="lvT"></table></div>
+  <div class="calc inset">
+    <label>FROM LV <input type="number" id="lvA" min="1" max="99" value="1"></label>
+    <label>TO LV <input type="number" id="lvB" min="2" max="100" value="20"></label>
+    <label>★ <input type="number" id="lvS" min="0" max="5" value="0"></label>
+    <label>ASC <input type="number" id="lvC" min="0" max="5" value="0"></label>
+    <div class="out" id="lvOut"></div>
+  </div>
+</section>
+
+<section class="pnl" id="summon">
+  <h2><img src="sprites/ui/i-moon.png" alt="">SUMMON &amp; PITY</h2>
+  <div class="shot"><img src="wiki/summon.png" alt="A x10 summon"><div class="cap">The CRIMSON MOON banner after a x10 summon. NEW! marks a hero you didn't have; DUPE goes to STAR UP.</div></div>
+  <div class="cols">
+    <div class="box inset"><h4 class="g">PRICE</h4>x1: <b>200,000</b> · x10: <b>2,000,000</b> MAGIC FIRE. Fixed prices.</div>
+    <div class="box inset"><h4 class="g">DUPLICATES</h4>A hero you already own becomes a <b>DUPE</b>: material for STAR UP.</div>
+    <div class="box inset"><h4 class="g">SAVED PITY</h4>Your pity counters are saved and never reset until you hit them.</div>
+  </div>
+  <h3>Rates</h3>
+  <div class="tbl"><table id="rateT"></table></div>
+  <h3>Pity: you never go unlucky forever</h3>
+  <ul>
+    <li><b class="L">LEGEND+ every 20:</b> if 19 summons in a row give no LEGEND or MYTHIC, the 20th is a LEGEND for sure.</li>
+    <li><b class="M">SOFT PITY from 46:</b> after 45 summons with no MYTHIC, the MYTHIC rate climbs <b>+6% per summon</b> (8%, 14%, 20% ...).</li>
+    <li><b class="M">HARD PITY at 60:</b> the 60th summon without a MYTHIC <b>is</b> a MYTHIC.</li>
+  </ul>
+  <div class="calc inset">
+    <label>SUMMONS SINCE YOUR LAST MYTHIC <input type="number" id="pyA" min="0" max="59" value="0"></label>
+    <label>I WILL SUMMON <input type="number" id="pyN" min="1" max="200" value="10"></label>
+    <div class="out" id="pyOut"></div>
+  </div>
+</section>
+
+<section class="pnl" id="shards">
+  <h2><img src="sprites/ui/i-shard.png" alt="">SHARDS</h2>
+  <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+    <img src="sprites/shard.png" alt="" style="width:60px;height:96px;flex:none">
+    <p style="flex:1;min-width:240px">Shards are the rare material for <b>ASCEND</b>. A hero needs 15 to go from ASC 0 to ASC 5. They're rare on purpose.</p>
+  </div>
+  <h3>Where to get them</h3>
+  <ul>
+    <li><b>Boss drops:</b> each boss has a small chance: <b>0.6% on 1-1</b>, rising each stage, up to <b>2.77% on 3-10</b>.</li>
+    <li><b>SHRINE BLESSING</b> (or Premium): +25% on that chance for 24 h.</li>
+    <li><b>OFFLINE FARM:</b> beats a boss every 15 minutes while you're away, each with the same chance.</li>
+    <li><b>SHOP:</b> 100,000 each (1, 5 or 15).</li>
+    <li><b>MARKET:</b> other players sell them, usually around 90,000.</li>
+  </ul>
+  <div class="tbl"><table id="shardT"></table></div>
+</section>
+
+<section class="pnl" id="shop">
+  <h2><img src="sprites/ui/i-shop.png" alt="">SHOP &amp; BOOSTS</h2>
+  <div class="shot"><img src="wiki/shop.png" alt="The shop"><div class="cap">The SHOP: Premium, summons, Shards, boosts and the Reward Pool.</div></div>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th class="n">Price</th><th>What it does</th></tr>
+    <tr><td><img class="ico" src="sprites/ui/i-moon.png" alt=""> CRIMSON MOON x1 / x10</td><td class="n">200,000 / 2,000,000</td><td>Summon heroes (see <a href="#summon">pity</a>)</td></tr>
+    <tr><td><img class="ico" src="sprites/ui/i-shard.png" alt=""> 1 / 5 / 15 SHARDS</td><td class="n">100,000 each</td><td>ASCEND material. 15 = one hero from ASC 0 to 5</td></tr>
+    <tr><td><img class="ico" src="sprites/ui/b-bless.png" alt=""> SHRINE BLESSING</td><td class="n">200,000 / 24 h</td><td>+25% boss Shard chance</td></tr>
+    <tr><td><img class="ico" src="sprites/ui/b-speed.png" alt=""> x2 SPEED</td><td class="n">500,000 / 24 h</td><td>Battles run twice as fast. Each kill pays 80%, so you earn <b>1.6x per hour</b></td></tr>
+    <tr><td><img class="ico" src="sprites/ui/b-auto.png" alt=""> AUTO SKILL</td><td class="n">200,000 / 24 h</td><td>Heroes cast their skills by themselves</td></tr>
+    <tr><td><img class="ico" src="sprites/ui/b-farm.png" alt=""> OFFLINE FARM</td><td class="n">200,000 / 1 day<br>500,000 / 3 days</td><td>The <b>only</b> way to earn while you're away: MAGIC FIRE and XP the whole time, a boss every 15 min (Shard chance)</td></tr>
+    <tr><td><img class="ico" src="sprites/ui/i-crown.png" alt=""> PREMIUM PASS</td><td class="n">0.5 SOL / 7 days</td><td>SPEED + AUTO + BLESSING + 10% more MAGIC FIRE</td></tr></table></div>
+  <p>Buying a boost again while it runs <b>adds another 24 h</b>. Every MAGIC FIRE you spend in the shop goes back into the Reward Pool.</p>
+</section>
+
+<section class="pnl" id="premium">
+  <h2><img src="sprites/ui/i-crown.png" alt="">PREMIUM PASS</h2>
+  <div class="shot"><img src="wiki/prem.png" alt="Premium pass"></div>
+  <div class="cols">
+    <div class="box inset"><h4 class="g">x2 SPEED</h4>Battles run twice as fast.</div>
+    <div class="box inset"><h4 class="g">AUTO SKILL</h4>Heroes cast their skills on their own.</div>
+    <div class="box inset"><h4 class="g">SHRINE BLESSING</h4>+25% boss Shard luck.</div>
+    <div class="box inset"><h4 class="g">+10% MAGIC FIRE</h4>On every token you earn.</div>
+  </div>
+  <p><b>0.5 SOL for 7 days</b>, paid in SOL from your wallet. While it runs, the separate day passes are not needed.</p>
+  <div class="note demo">Web3 demo: connecting the wallet is simulated and <b>no real SOL is sent</b>.</div>
+</section>
+
+<section class="pnl" id="offline">
+  <h2><img src="sprites/ui/i-farm.png" alt="">OFFLINE FARM</h2>
+  <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+    <div class="farmart" aria-label="OFFLINE FARM"></div>
+    <p class="lead" style="flex:1;min-width:260px"><b class="bad">No farm, no offline income.</b> When the game is closed or its tab is in the background, your heroes <b>rest and earn nothing</b>. To keep earning while you're away you need <b class="cy">⏳ OFFLINE FARM</b> from the shop.</p>
+  </div>
+  <ul>
+    <li><b>200,000</b> for 1 day or <b>500,000</b> for 3 days. Buying more adds to the time you have.</li>
+    <li>The time it covers pays <b>MAGIC FIRE</b> and <b>XP</b> the whole time, with <b>no time limit</b>.</li>
+    <li>A boss is beaten every <b>15 minutes</b>, and each one can drop a <b>Shard</b>.</li>
+    <li>Each farmed minute pays <b>2 x (20 + 7.5 x wave) x drop growth</b> reward weight, turned into MAGIC FIRE like any drop.</li>
+    <li>If the farm ran out while you were away, only the farmed part pays. The report shows the rest as <b>NOT FARMED</b>.</li>
+    <li>The <b>OFFLINE FARM REPORT</b> shows up when you come back after at least 1 minute: when you open the game, or go back to its tab.</li>
+  </ul>
+  <div class="calc inset">
+    <label>STAGE <select id="ofS"></select></label>
+    <label>HOURS AWAY <input type="number" id="ofH" min="0" max="240" value="8"></label>
+    <div class="out" id="ofOut"></div>
+  </div>
+  <p class="mut">The calculator uses the demo's pool size (scale 1) and no streak or Premium bonus. Farming pays more the higher your stage, so it pays off best once you've climbed.</p>
+</section>
+
+<section class="pnl" id="token">
+  <h2><img src="sprites/token/magicfire-token-64.png" alt="">MAGIC FIRE TOKEN</h2>
+  <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+    <div class="logo" aria-label="MAGIC FIRE logo"></div>
+    <div style="flex:1;min-width:260px">
+      <p class="lead"><b class="g">⚡ MAGIC FIRE</b> · ticker <b>$MAGIC</b></p>
+      <p>The one currency of PIXELORIA. Battles, waves and idle time pay it; level ups, summons, Shards and boosts cost it. Its logo is the <b>Shard Flame</b>: a purple coin with a blue fire.</p>
+    </div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th class="n">Amount</th><th>Notes</th></tr>
+    <tr><td>Total supply</td><td class="n">1,000,000,000</td><td>launched on pump.fun</td></tr>
+    <tr><td>Reward Pool (treasury)</td><td class="n">300,000,000</td><td>held by the team for player rewards, in a public wallet</td></tr>
+    <tr><td>Daily budget</td><td class="n">30,000,000</td><td>what the pool aims to give all players in a day</td></tr>
+    <tr><td>Withdraw fee</td><td class="n">5%</td><td>back to the Reward Pool</td></tr>
+    <tr><td>In-game spending</td><td class="n">100%</td><td>back to the Reward Pool, nothing is burned</td></tr>
+    <tr><td>Market fee</td><td class="n">10%</td><td>of every sale, to the Reward Pool</td></tr></table></div>
+</section>
+
+<section class="pnl" id="economy">
+  <h2><img src="sprites/ui/i-bank.png" alt="">HOW THE ECONOMY WORKS</h2>
+  <p class="lead">One <b>Reward Pool</b> pays every player. MAGIC FIRE flows <b class="g">out</b> of it as rewards and flows <b class="cy">back</b> into it from spending and fees.</p>
+  <svg class="flow" viewBox="0 0 900 520" role="img" aria-label="Reward Pool flow diagram">
+    <defs>
+      <marker id="ag" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" viewBox="0 0 10 10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd84a"/></marker>
+      <marker id="ac" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" viewBox="0 0 10 10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5ad8ff"/></marker>
+      <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#2a2360"/></pattern>
+    </defs>
+    <rect width="900" height="520" fill="url(#dots)"/>
+    <g id="fl"></g>
+    <g>
+      <rect x="365" y="185" width="170" height="160" fill="#1d1640" stroke="#ffd84a" stroke-width="5"/>
+      <image href="sprites/ui/i-bank.png" x="418" y="200" width="64" height="64" style="image-rendering:pixelated"/>
+      <text x="450" y="292" text-anchor="middle" fill="#ffd84a" font-size="18">REWARD POOL</text>
+      <text x="450" y="316" text-anchor="middle" fill="#e8e2ff" font-size="15">300M $MAGIC</text>
+      <text x="450" y="334" text-anchor="middle" fill="#9a92c8" font-size="11">30M A DAY</text>
+    </g>
+    <g id="nodes"></g>
+    <g font-size="14">
+      <rect x="20" y="486" width="18" height="10" fill="#ffd84a"/><text x="46" y="496" fill="#ffd84a">MAGIC FIRE GOING OUT TO PLAYERS</text>
+      <rect x="560" y="486" width="18" height="10" fill="#5ad8ff"/><text x="586" y="496" fill="#5ad8ff">COMING BACK TO THE POOL</text>
+    </g>
+  </svg>
+  <h3>Out of the pool</h3>
+  <ul>
+    <li><b>Drops:</b> every kill, every WAVE CLEAR and your OFFLINE FARM time pay MAGIC FIRE. There is <b>no daily earning limit</b>.</li>
+    <li><b>Keep-in-game bonus:</b> +10% when you keep withdrawable MAGIC FIRE in the game.</li>
+  </ul>
+  <h3>Back into the pool</h3>
+  <ul>
+    <li><b>100% of in-game spending:</b> level ups, summons, Shards, boosts. Nothing is burned.</li>
+    <li><b>5% of every withdrawal.</b></li>
+    <li><b>10% of every market sale.</b> The other 90% goes from buyer to seller and never touches the pool.</li>
+  </ul>
+  <h3>How much a drop pays</h3>
+  <p class="big" style="font-size:14px;line-height:28px">DROP = REWARD WEIGHT x 0.2 x POOL SCALE x (1 + STREAK + PREMIUM)</p>
+  <ul>
+    <li><b>Reward weight</b> = the enemy's reward x <b>drop growth</b>. Drop growth starts at 0.3 on wave 1 and grows <b>3% every wave</b>, so higher stages pay much more.</li>
+    <li><b>WAVE CLEAR</b> bonus weight = (30 + 10 x wave) x drop growth x 0.3.</li>
+    <li><b>Pool scale</b> = (daily budget ÷ players) ÷ 30,000. When more players share the pool, every drop gets smaller, so the pool lasts. The demo counts 1,000 players (scale 1).</li>
+    <li><b>Streak:</b> +2% for every day in a row without a withdrawal, up to <b>+20%</b>. Withdrawing resets it.</li>
+    <li><b>Premium:</b> +10%. At <b>x2 speed</b> each kill and clear pays 80%.</li>
+    <li>If the pool is empty, drops stop until it fills again.</li>
+  </ul>
+  <div class="tbl"><table id="dropT"></table></div>
+  <h3>Pool health</h3>
+  <p>The REWARD POOL screen shows <b>PART THAT COMES BACK</b> (spending + fees ÷ what went out, over the last days) and <b>POOL LASTS ABOUT</b> (days left at that rate). The more players spend and keep in game, the longer the pool lasts.</p>
+  <div class="shot"><img src="wiki/pool.png" alt="The Reward Pool screen"><div class="cap">The REWARD POOL screen: your balances on the left, the pool on the right.</div></div>
+</section>
+
+<section class="pnl" id="balances">
+  <h2><img src="sprites/ui/i-lock.png" alt="">YOUR BALANCES</h2>
+  <p>Your MAGIC FIRE sits in a few buckets. The HUD shows them all added up.</p>
+  <div class="loop">
+    <div class="st"><img src="sprites/ui/i-sword.png" alt=""><b>A DROP</b>1,000 MAGIC FIRE</div><div class="ar">&gt;</div>
+    <div class="st"><img src="sprites/ui/i-unlock.png" alt=""><b class="ok">500 NOW</b>READY TO WITHDRAW</div><div class="ar">+</div>
+    <div class="st"><img src="sprites/ui/i-calendar.png" alt=""><b style="color:#ff9a3d">500 TOMORROW</b>OPENS AT THE DAILY RESET</div>
+  </div>
+  <div class="tbl"><table>
+    <tr><th>Bucket</th><th>Where it comes from</th><th>Spend</th><th>Withdraw</th></tr>
+    <tr><td class="ok">READY TO WITHDRAW</td><td>half of every drop · yesterday's locked half · market sales after 24 h</td><td class="ok">yes</td><td class="ok">yes (5% fee)</td></tr>
+    <tr><td style="color:#ff9a3d">OPENS TOMORROW</td><td>the other half of every drop</td><td class="ok">yes</td><td class="mut">after the reset</td></tr>
+    <tr><td class="E">GAME-ONLY</td><td>what you KEEP IN GAME (+10%)</td><td class="ok">yes</td><td class="bad">no</td></tr>
+    <tr><td class="cy">MARKET SALES</td><td>90% of each sale, locked 24 h</td><td class="ok">yes</td><td class="mut">after 24 h</td></tr></table></div>
+  <p>When you spend, the game uses <b>game-only first</b>, then opens-tomorrow, then market money, and your <b>withdrawable last</b>, so you keep as much takeable as possible.</p>
+  <h3>The daily reset</h3>
+  <p>At midnight (your local time) a new day starts: the locked half opens, your streak goes up by one day (or back to 0 if you withdrew), and "earned today" starts over.</p>
+  <h3>Withdraw or keep in game?</h3>
+  <div class="cols">
+    <div class="box inset"><h4 class="ok">WITHDRAW 500</h4>475 $MAGIC go to your wallet, 25 go back to the pool. Your streak resets to 0.</div>
+    <div class="box inset"><h4 class="E">KEEP 500 IN GAME</h4>You get 550 game-only MAGIC FIRE to spend. Your streak keeps growing (+2% drops a day).</div>
+  </div>
+</section>
+
+<section class="pnl" id="market">
+  <h2><img src="sprites/ui/i-market.png" alt="">MARKETPLACE</h2>
+  <div class="shot"><img src="wiki/market.png" alt="The marketplace"><div class="cap">The MARKETPLACE: hot deals, heroes, Shards, selling and your sales.</div></div>
+  <p>Players trade <b>heroes</b> and <b>Shards</b> for MAGIC FIRE. A good place to find the hero you're missing, or Shards a bit cheaper than the shop.</p>
+  <h3>Buying</h3>
+  <ul>
+    <li>Anyone can buy. Look for <b>DEALS</b>: the % shows how far below market value a listing is.</li>
+    <li>Buying a hero you already own: you keep the <b>better LV, ★ and ASCEND</b> of the two, plus <b>1 duplicate</b>.</li>
+    <li>What you buy is <b>trade-locked for 24 h</b>, so deals can't be flipped straight back.</li>
+  </ul>
+  <h3>Selling</h3>
+  <ul>
+    <li>To sell you become a <b>MERCHANT</b> once, for <b>0.1 SOL</b> (wallet needed; demo, nothing is charged).</li>
+    <li>A listing stays up for <b>24 h</b>. If it doesn't sell it comes back to you.</li>
+    <li>When it sells you get <b>90%</b>; <b>10% goes to the Reward Pool</b>. Your money is locked <b>24 h</b>, then becomes withdrawable.</li>
+    <li>Price near the market value and it sells fast (about 90 s at 85% of value). Every 10% above that makes it about <b>2x slower</b>. The sell screen shows an estimate.</li>
+  </ul>
+  <h3>Market value</h3>
+  <p>Base value at LV 1, ★0: <b class="R">RARE 60K</b> · <b class="E">EPIC 150K</b> · <b class="L">LEGEND 420K</b> · <b class="M">MYTHIC 1.4M</b>. Stars add the value of their duplicates, levels add 60% of the MAGIC FIRE spent, and ascends add 80% of their Shards. One Shard trades at about <b>90K</b>. Base values sit well below what it costs on average to summon that rarity, so summoning just to sell loses MAGIC FIRE.</p>
+  <div class="note demo">In the demo, the other traders are bots with made-up names. In the real game they are other players.</div>
+</section>
+
+<section class="pnl" id="wallet">
+  <h2><img src="sprites/ui/i-wallet.png" alt="">WALLET &amp; WITHDRAW</h2>
+  <ol>
+    <li>Tap <b>WALLET</b> on the HUD to connect (demo wallet, no real connection).</li>
+    <li>Open the <b>REWARD POOL</b> and press <b>WITHDRAW</b>: all of your READY TO WITHDRAW goes out at once.</li>
+    <li>You receive 95% as $MAGIC in your wallet; 5% goes back to the pool. Your streak resets.</li>
+  </ol>
+  <p>Or press <b>KEEP IN GAME +10%</b> to turn it into game-only MAGIC FIRE with a 10% bonus.</p>
+  <div class="note demo">The wallet and $MAGIC in this build are a simulation. Nothing is sent on a blockchain.</div>
+</section>
+
+<section class="pnl" id="numbers">
+  <h2><img src="sprites/ui/i-chart.png" alt="">ALL THE NUMBERS</h2>
+  <div class="tbl"><table id="numT"></table></div>
+</section>
+
+<section class="pnl" id="faq">
+  <h2><img src="sprites/ui/i-question.png" alt="">FAQ &amp; TIPS</h2>
+  <h3>Why did I fall back to an earlier stage?</h3>
+  <p>Your whole team was K.O. A loss sends you back one world, to its stage 1. Level up, then climb again.</p>
+  <h3>Why can't I enter World 2 or 3?</h3>
+  <p>World 2 needs 3 heroes in your team and World 3 needs 4. Summon or buy heroes, add them in HEROES.</p>
+  <h3>My hero won't level past 20 / 40 / 60 / 80.</h3>
+  <p>That's the level cap. ASCEND with Shards to open 20 more levels.</p>
+  <h3>Is it better to withdraw or keep in game?</h3>
+  <p>Keeping gives +10% now and keeps your streak growing (up to +20% drops). Withdrawing costs 5% and resets the streak. If you plan to spend it anyway, keep it.</p>
+  <h3>Do I earn while the game is closed?</h3>
+  <p>Only with OFFLINE FARM from the shop (200,000 for 1 day, 500,000 for 3 days). Without it your heroes rest and nothing is earned, also when the tab is in the background.</p>
+  <h3>Do drops get smaller over time?</h3>
+  <p>They follow the pool: if many more players join, each drop is smaller so the pool lasts. Climbing higher stages always pays more (+3% per wave).</p>
+  <h3>Tips</h3>
+  <ul>
+    <li>Mix elements: a team with FIRE, WATER and WIND always has someone strong against the enemy.</li>
+    <li>HIKARI keeps the team alive; KURO and RYU hit the hardest.</li>
+    <li>Save Shards for your best heroes: ascending also raises the level cap.</li>
+    <li>Turn on OFFLINE FARM before a long break or sleep: without it your heroes earn nothing while you're away.</li>
+    <li>Watch the pity meter: around 46 summons the MYTHIC odds climb fast.</li>
+  </ul>
+</section>
+
+</main>
+</div>
+<footer>PIXELORIA Wiki · all art made in Pixelorama for this game · Web3 features are a demo</footer>
+<button class="toTop" id="toTop" title="Back to top">^</button>
+
+<script>
+const $=id=>document.getElementById(id);
+const RAR={R:{n:'RARE',c:'#4ea8ff',st:3,w:62},E:{n:'EPIC',c:'#b36bff',st:4,w:27},L:{n:'LEGEND',c:'#ffc93c',st:5,w:9},M:{n:'MYTHIC',c:'#ff3d6e',st:6,w:2}};
+const EL={fire:'FIRE',water:'WATER',wind:'WIND',light:'LIGHT',dark:'DARK'};
+const BEATS={fire:'wind',wind:'water',water:'fire',light:'dark',dark:'light'};
+const elemMul=(a,b)=>BEATS[a]===b?1.3:(BEATS[b]===a&&a!=='light'&&a!=='dark')?.8:1;
+const ei=e=>`<img class="ico" src="sprites/ui/s-${e}.png" alt="">`;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+// heroes (same numbers as the game's HEROES table)
+const H=[
+ ['ren','REN','RONIN BLADE','R','wind',700,46,30,.85,'MELEE','CRESCENT CUT!',4.5,'Slashes every enemy in a long line in front of him.'],
+ ['taro','TARO','IRON FIST MONK','R','fire',950,34,26,.6,'MELEE','QUAKE PALM!',3,'Ground slam hits enemies near him and stuns them for 1.6 s.'],
+ ['kai','KAI','STORM ARCHER','R','wind',580,30,175,.7,'RANGED','ARROW STORM!',3.2,'Rains arrows on every enemy.'],
+ ['goro','GORO','TIDE BREAKER','R','water',1000,32,26,.65,'MELEE','TIDAL CRASH!',3,'A wave hits nearby enemies, pushes them back and stuns them 0.6 s (not bosses).'],
+ ['aka','AKA','EMBER SHINOBI','R','fire',640,40,30,.7,'MELEE','BLAZE PILLAR!',3.8,'Flame pillars burn the 3 enemies in front.'],
+ ['mika','MIKA','SAKURA MIKO','E','light',540,40,150,1.1,'RANGED','SAKURA SEAL!',3.5,'Sakura pillars strike every enemy.'],
+ ['sora','SORA','GALE SAGE','E','wind',560,44,155,1,'RANGED','TEMPEST!',3.4,'A tornado pulls enemies together (not bosses), hits all and stuns 0.9 s.'],
+ ['rin','RIN','SHADE ARCHER','E','dark',560,38,170,.75,'RANGED','SHADOW BIND!',2.8,'Shadows hit every enemy and bind them for 2 s.'],
+ ['yuki','YUKI','FROST WITCH','L','water',660,58,160,1.2,'RANGED','GLACIER BLOOM!',4,'Ice hits every enemy and freezes them for 2.5 s.'],
+ ['hikari','HIKARI','DAWN PRIESTESS','L','light',720,36,150,1.1,'HEALER','DAWN BLESSING!',1.6,'Heals every standing hero for 35% of max HP and hits all enemies. Her normal shots also heal the most hurt ally.'],
+ ['kuro','KURO','NIGHT REAPER','M','dark',980,95,34,.9,'MELEE','NIGHT REAPER!',6,'A giant scythe reaps every enemy.'],
+ ['ryu','RYU','DRAGON SHOGUN','M','fire',1050,100,32,.85,'MELEE','DRAGON METEOR!',6.2,'A meteor crashes down on every enemy.']];
+// enemies (same numbers as the game's ENEMY table)
+const EN=[
+ ['ninja','SHADOW NINJA','dark',110,12,40,12,'1 · 2 · 3','Fast and common.'],
+ ['brute','ONI BRUTE','fire',230,18,24,20,'1 · 3','Slow but tough.'],
+ ['ghost','YUREI','dark',95,14,34,16,'1 · 2','A floating ghost.'],
+ ['skull','ONIBI SKULL','fire',75,21,48,18,'1 · 3','Fragile, fast and hits hard.'],
+ ['slime','SLIME','water',170,10,22,14,'1','Slow and squishy.'],
+ ['tengu','TENGU','wind',120,16,58,16,'2','The fastest monster.'],
+ ['kappa','KAPPA','water',150,9,30,18,'2','HEALER: every 4 s heals nearby allies 12% of their HP. Kill it first.'],
+ ['frog','KAERU','water',160,13,30,15,'2','A big hopping frog.'],
+ ['guard','ONI GUARD','fire',260,20,22,24,'3','SHIELD worth 50% of its HP soaks 70% of each hit until it breaks.'],
+ ['bomber','BAKUDAN','fire',90,12,50,20,'3','EXPLODES when killed: 2.5x its ATK to heroes close to it.'],
+ ['boss','MR. TORTOL','dark',2600,42,16,250,'1 BOSS','World 1 boss.',1],
+ ['tlord','TENGU LORD','wind',2800,46,18,320,'2 BOSS','Calls in 2 TENGU every 7 s.',1],
+ ['shogun','DEMON SHOGUN','dark',3200,52,17,420,'3 BOSS','SHIELD 25% of HP, and ENRAGES under half HP: +50% ATK and speed.',1]];
+const WORLDS=[['SAKURA DISTRICT','bg-1','MR. TORTOL','dark',1,'Ninja, Oni Brute, Yurei, Onibi Skull, Slime','Cherry blossoms fall over the red bridges.','0.6% - 1.27%'],
+ ['BAMBOO FOREST','bg-2','TENGU LORD','wind',3,'Ninja, Tengu, Kappa, Kaeru, Yurei','Fireflies and falling leaves in the bamboo.','1.35% - 2.02%'],
+ ['ONI FORTRESS','bg-3','DEMON SHOGUN','dark',4,'Oni Guard, Bakudan, Oni Brute, Onibi Skull, Ninja','Lava cracks and the shogun\'s castle.','2.1% - 2.77%']];
+
+// banner: the team faces the monsters
+(function(){const b=$('banner'),u=(k,x,s,fl,cls='')=>`<div class="u spr ${s} ${fl?'flip':''} ${cls}" style="left:${x}px;background-image:url(sprites/${k}.png);animation-delay:${(-Math.random()).toFixed(2)}s"></div>`;
+  b.innerHTML=u('hikari',40,'',0)+u('mika',150,'',0)+u('kuro',270,'',0,'atk')+u('ren',390,'',0)+u('ninja',560,'',1)+u('slime',660,'s2',1)+u('shogun',740,'s4',1);
+  const top=$('top');for(let i=0;i<26;i++){const p=document.createElement('i');p.className='petal';p.style.left=(Math.random()*110)+'%';p.style.animationDuration=(5+Math.random()*6)+'s';p.style.animationDelay=(-Math.random()*10)+'s';top.appendChild(p);}})();
+
+// element chart
+(function(){const E=Object.keys(EL);let h='<tr><th>ATTACKER \\ TARGET</th>'+E.map(e=>`<th>${ei(e)} ${EL[e]}</th>`).join('')+'</tr>';
+  for(const a of E)h+=`<tr><td class="${a}">${ei(a)} ${EL[a]}</td>`+E.map(b=>{const m=elemMul(a,b);return `<td class="${m>1?'g':m<1?'mut':''}">${m>1?'+30%':m<1?'-20%':'·'}</td>`;}).join('')+'</tr>';$('elemT').innerHTML=h;})();
+
+// heroes
+function heroCard(h){const [k,n,t,r,e,hp,atk,rg,rt,role,sk,m,desc]=h,R=RAR[r],aura=r!=='R'?`<div class="aura" style="background-image:url(sprites/fx/aura-${r}.png)"></div><div class="aura f" style="background-image:url(sprites/fx/aura-${r}-f.png)"></div>`:'';
+  return `<div class="hc" data-r="${r}" style="--c:${R.c}"><span class="tag">${R.n}</span><div class="st">${aura}<div class="spr" style="background-image:url(sprites/${k}.png);animation-delay:${(-Math.random()).toFixed(2)}s"></div></div>
+   <div class="bd"><div class="nm ol" style="color:${R.c}">${n}</div><div class="tt">${t}</div>
+   <div class="row"><span class="${e}">${ei(e)} ${EL[e]}</span><span>${role}</span><span class="g">${'★'.repeat(R.st)}</span></div>
+   <div class="row"><span>HP <b>${hp}</b></span><span>ATK <b>${atk}</b></span><span>RANGE <b>${rg}</b></span><span>SPEED <b>${rt}s</b></span></div>
+   <div class="bar"><i style="width:${hp/10.5}%;background:#3fbf5a"></i></div><div class="bar"><i style="width:${atk}%;background:#ff7a3d"></i></div>
+   <div class="skl"><span class="px">SKILL · ${sk} · x${m}</span>${desc}</div></div></div>`;}
+$('heroCards').innerHTML=H.map(heroCard).join('');
+function filt(bar,cards,items){$(bar).innerHTML=items.map(([v,l],i)=>`<button class="${i?'':'on'}" data-v="${v}">${l}</button>`).join('');
+  $(bar).onclick=e=>{const b=e.target.closest('button');if(!b)return;$(bar).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    $(cards).querySelectorAll('.hc').forEach(c=>c.style.display=b.dataset.v==='ALL'||c.dataset.r===b.dataset.v?'':'none');};}
+filt('heroFlt','heroCards',[['ALL','ALL 12'],['R','RARE 5'],['E','EPIC 3'],['L','LEGEND 2'],['M','MYTHIC 2']]);
+$('heroT').innerHTML='<tr><th>Hero</th><th>Rarity</th><th>Element</th><th>Role</th><th class="n">HP</th><th class="n">ATK</th><th class="n">ATK / s</th><th class="n">Skill</th></tr>'+
+  H.map(([k,n,t,r,e,hp,atk,rg,rt,role,sk,m])=>`<tr><td style="color:${RAR[r].c}">${n}</td><td style="color:${RAR[r].c}">${RAR[r].n}</td><td class="${e}">${ei(e)} ${EL[e]}</td><td>${role}</td><td class="n">${hp}</td><td class="n">${atk}</td><td class="n">${(atk/rt).toFixed(1)}</td><td class="n">x${m}</td></tr>`).join('');
+
+// enemies
+$('enCards').innerHTML=EN.map(([k,n,e,hp,atk,sp,gold,w,ab,boss])=>`<div class="hc ec" data-r="${boss?'B':'N'}" style="--c:${boss?'#ff3d6e':'#5a4a8a'}">${boss?'<span class="tag">BOSS</span>':''}
+  <div class="st"><div class="spr ${boss?'s4':''} flip" style="background-image:url(sprites/${k}.png);animation-delay:${(-Math.random()).toFixed(2)}s"></div></div>
+  <div class="bd"><div class="nm ol" style="color:${boss?'#ff6b8a':'#fff'}">${n}</div><div class="tt">WORLD ${w}</div>
+  <div class="row"><span class="${e}">${ei(e)} ${EL[e]}</span><span>HP <b>${fmt(hp)}</b></span><span>ATK <b>${atk}</b></span><span>MOVE <b>${sp}</b></span><span>REWARD <b>${gold}</b></span></div>
+  <div class="skl" style="font-size:19px">${ab}</div></div></div>`).join('');
+filt('enFlt','enCards',[['ALL','ALL 13'],['N','MONSTERS 10'],['B','BOSSES 3']]);
+
+// worlds
+$('worldCards').innerHTML=WORLDS.map(([n,bg,boss,be,need,pool,desc,sh],i)=>`<div class="w"><div class="im" style="background-image:url(sprites/${bg}.png)"></div><div class="bd">
+  <div class="nm ol px g" style="font-size:13px;line-height:20px">WORLD ${i+1}<br>${n}</div><p style="margin:6px 0">${desc}</p>
+  <div class="kv"><span>STAGES</span><span>${i+1}-1 to ${i+1}-10</span><span>BOSS</span><span class="bad">${boss} ${ei(be)}</span><span>MONSTERS</span><span>${pool}</span><span>TEAM NEEDED</span><span>${need} HERO${need>1?'ES':''}</span><span>SHARD CHANCE</span><span class="E">${sh} per boss</span></div></div></div>`).join('');
+
+// level costs
+const lvCost=l=>Math.max(500,500*Math.pow(1.059,l-1));
+(function(){const rows=[[1,20,0],[20,40,1],[40,60,2],[60,80,3],[80,100,4]];let h='<tr><th>Levels</th><th class="n">Cost of one level</th><th class="n">MAGIC FIRE for the range</th><th class="n">Running total</th><th>Needs</th></tr>',run=0;
+  for(const [a,b,asc] of rows){let s=0;for(let l=a;l<b;l++)s+=lvCost(l);run+=s;h+=`<tr><td>LV ${a} &gt; ${b}</td><td class="n">${fmt(lvCost(a))} &gt; ${fmt(lvCost(b-1))}</td><td class="n">${fmt(s)}</td><td class="n g">${fmt(run)}</td><td>${asc?'ASCEND '+asc:'-'}</td></tr>`;}
+  $('lvT').innerHTML=h;})();
+function lvCalc(){let a=Math.max(1,Math.min(99,+$('lvA').value||1)),b=Math.max(a+1,Math.min(100,+$('lvB').value||a+1)),st=Math.max(0,Math.min(5,+$('lvS').value||0)),asc=Math.max(0,Math.min(5,+$('lvC').value||0));
+  let s=0;for(let l=a;l<b;l++)s+=lvCost(l);const need=Math.max(0,Math.ceil(b/20)-1),cap=Math.min(100,20*(1+asc)),mul=Math.pow(1.08,b-1)*(1+.2*st)*(1+.1*asc),mulA=Math.pow(1.08,a-1)*(1+.2*st)*(1+.1*asc);
+  $('lvOut').innerHTML=`LV ${a} &gt; ${b} costs <b>${fmt(s)}</b> MAGIC FIRE · stats x${mulA.toFixed(2)} &gt; <b>x${mul.toFixed(2)}</b> of base`+
+   (b>cap?`<br><span class="bad">LV ${b} needs ASCEND ${need} (you set ASC ${asc}: cap LV ${cap})</span>`:'');}
+['lvA','lvB','lvS','lvC'].forEach(i=>$(i).oninput=lvCalc);lvCalc();
+
+// summon rates and pity
+$('rateT').innerHTML='<tr><th>Rarity</th><th class="n">Rate</th><th class="n">Stars</th><th>Heroes</th></tr>'+Object.entries(RAR).map(([r,R])=>`<tr><td style="color:${R.c}">${R.n}</td><td class="n">${R.w}%</td><td class="n g">${'★'.repeat(R.st)}</td><td>${H.filter(h=>h[3]===r).map(h=>h[1]).join(', ')}</td></tr>`).join('');
+const mythRate=n=>n>=60?1:n>45?Math.min(1,(2+6*(n-45))/100):.02;
+function pityCalc(){const a=Math.max(0,Math.min(59,+$('pyA').value||0)),N=Math.max(1,Math.min(200,+$('pyN').value||1));
+  let none=1,m=a,exp=0,first=0;for(let i=1;i<=N;i++){const p=mythRate(m+1);exp+=none*p;if(!first&&none*p>0&&m+1>=60)first=i;none*=1-p;m=m+1;if(m>=60)m=0;}
+  // expected MYTHICs is exact only up to the first one; show the chance and the hard-pity point
+  const hard=60-a;$('pyOut').innerHTML=`Chance of at least one <span class="M">MYTHIC</span> in ${N} summons: <b>${(100*(1-none)).toFixed(1)}%</b> · cost <b>${fmt(N*200000)}</b> MAGIC FIRE<br>`+
+   `Guaranteed MYTHIC in <b>${hard}</b> more summon${hard>1?'s':''} (${fmt(hard*200000)}) · next summon's MYTHIC rate <b>${Math.round(mythRate(a+1)*100)}%</b>`;}
+['pyA','pyN'].forEach(i=>$(i).oninput=pityCalc);pityCalc();
+
+// shards per stage
+const shardCh=s=>Math.min(.10,.02+.0025*(s-1))*.3,pct=v=>(Math.floor(v*1e4+1e-6)/100).toFixed(2)+'%';
+$('shardT').innerHTML='<tr><th>Stage</th><th class="n">Boss Shard chance</th><th class="n">With BLESSING</th><th class="n">Bosses for 1 Shard (avg)</th></tr>'+
+  [1,5,10,11,20,21,30].map(s=>`<tr><td>${Math.ceil(s/10)}-${(s-1)%10+1}</td><td class="n">${pct(shardCh(s))}</td><td class="n">${pct(shardCh(s)*1.25)}</td><td class="n">${Math.round(1/shardCh(s))}</td></tr>`).join('');
+
+// drops table
+const waveMul=w=>.3*Math.pow(1.03,w-1),BOSSG=[250,320,420];
+$('dropT').innerHTML='<tr><th>Stage</th><th class="n">Drop growth</th><th class="n">Ninja kill</th><th class="n">Wave clear</th><th class="n">Boss kill</th><th class="n">Farm / hour</th></tr>'+
+  [1,5,10,11,20,21,30].map(s=>{const w=(s-1)*5+1,m=waveMul(w),wb=(s-1)*5+5,f=v=>v<10?v.toFixed(2):v<100?v.toFixed(1):fmt(v);
+   return `<tr><td>${Math.ceil(s/10)}-${(s-1)%10+1}</td><td class="n">x${m.toFixed(2)}</td><td class="n">${f(12*m*.2)}</td><td class="n">${f((30+10*w)*m*.3*.2)}</td><td class="n">${f(BOSSG[Math.ceil(s/10)-1]*waveMul(wb)*.2)}</td><td class="n g">${f(2*(20+7.5*w)*m*.2*60)}</td></tr>`;}).join('')+
+  '<tr><td colspan="6" class="mut">MAGIC FIRE at pool scale 1, no streak or Premium, at the first wave of each stage (boss: wave 5).</td></tr>';
+
+// offline calculator
+(function(){const s=$('ofS');for(let i=1;i<=30;i++)s.insertAdjacentHTML('beforeend',`<option value="${i}">${Math.ceil(i/10)}-${(i-1)%10+1}</option>`);s.value=10;})();
+function ofCalc(){const st=+$('ofS').value,h=Math.max(0,+$('ofH').value||0),w=(st-1)*5+1,per=s=>s/60*2*(20+w*7.5)*waveMul(w)*.2;
+  const g=per(h*3600),boss=Math.floor(h*60/15),sh=boss*shardCh(st),day=per(86400);
+  $('ofOut').innerHTML=`WITH OFFLINE FARM: <b>${fmt(g)}</b> MAGIC FIRE · <b>${boss}</b> bosses beaten · about <b>${sh.toFixed(2)}</b> Shards<br>`+
+   `WITHOUT IT: <b class="bad" style="color:#ff6b6b">0</b><br>A full day of farming here pays <b>${fmt(day)}</b> · the 1-day farm costs <b>200,000</b>`+
+   (day<200000?` <span style="color:#ff9a3d">(climb higher first: it doesn't pay off at this stage)</span>`:` <span class="ok">(pays off)</span>`);}
+['ofS','ofH'].forEach(i=>$(i).oninput=ofCalc);ofCalc();
+
+// economy diagram: out (gold) and back (cyan) flows with moving coins
+(function(){const N=[
+  ['BATTLES · WAVES','OFFLINE FARM','i-sword',20,40,'out','DROPS',[250,126],[362,196]],
+  ['KEEP IN GAME','+10% BONUS','i-plus',650,40,'out','+10%',[538,196],[650,126]],
+  ['LEVEL UP · SUMMON','100% BACK','i-heroes',10,222,'in','SPENDING',[240,265],[360,265]],
+  ['WITHDRAW','95% TO YOUR WALLET','i-wallet',660,222,'in','5% FEE',[660,265],[540,265]],
+  ['SHARDS · BOOSTS','100% BACK','i-shop',20,390,'in','SPENDING',[250,404],[362,336]],
+  ['MARKET SALES','90% TO THE SELLER','i-market',650,390,'in','10% FEE',[650,404],[538,336]]];
+  let f='',n='';for(const [a,b,ic,x,y,dir,lab,p0,p1] of N){const out=dir==='out',col=out?'#ffd84a':'#5ad8ff',[s,e]=out?[p0,p1]:[p0,p1],path=`M${s[0]},${s[1]} L${e[0]},${e[1]}`;
+    f+=`<path d="${path}" stroke="${col}" stroke-width="4" stroke-dasharray="8 6" fill="none" marker-end="url(#${out?'ag':'ac'})"/>`;
+    for(let i=0;i<3;i++)f+=`<circle r="6" fill="${col}" stroke="#0e0716" stroke-width="2"><animateMotion dur="1.8s" begin="${i*.6}s" repeatCount="indefinite" path="${path}"/></circle>`;
+    const mx=(s[0]+e[0])/2,my=(s[1]+e[1])/2;f+=`<text x="${mx}" y="${my-12}" text-anchor="middle" fill="${col}" font-size="13" stroke="#120d28" stroke-width="5" paint-order="stroke">${lab}</text>`;
+    n+=`<rect x="${x}" y="${y}" width="230" height="86" fill="#181232" stroke="${col}" stroke-width="4"/><image href="sprites/ui/${ic}.png" x="${x+12}" y="${y+23}" width="40" height="40" style="image-rendering:pixelated"/>`+
+      `<text x="${x+62}" y="${y+39}" fill="#fff" font-size="13">${a}</text><text x="${x+62}" y="${y+61}" fill="${col}" font-size="11">${b}</text>`;}
+  $('fl').innerHTML=f;$('nodes').innerHTML=n;})();
+
+// all numbers
+$('numT').innerHTML='<tr><th>Thing</th><th>Value</th></tr>'+[
+ ['Team size','up to 4 heroes · World 2 needs 3 · World 3 needs 4'],['Stages','3 worlds x 10 stages x 5 waves · wave 5 = boss'],
+ ['Enemy growth per wave','HP x1.085 · ATK x1.06'],['Critical hit','15% chance · x2 damage'],['Element','strong +30% · weak -20% · light/dark +30% both ways'],
+ ['Energy','+14 per attack · +5 when hit · skill at 100'],['Losing','back one world, to its stage 1'],
+ ['Level','LV 1-100 · +8% stats per level · cost 500 x 1.059^(LV-1)'],['Level cap','LV 20, +20 per ASCEND (LV 100 at ASC 4)'],
+ ['Star up','dupes 1/2/3/4/5 · +20% stats per ★'],['Ascend','Shards 1/2/3/4/5 · +10% stats per ASC'],
+ ['Summon','200,000 x1 · 2,000,000 x10 · R 62% · E 27% · L 9% · M 2%'],['Pity','LEGEND+ by 20 · MYTHIC soft pity from 46 (+6%/summon) · MYTHIC at 60'],
+ ['Shard','shop 100,000 · market ~90,000 · boss 0.6%-2.77%'],['Boosts (24 h)','x2 SPEED 500,000 · AUTO SKILL 200,000 · BLESSING 200,000 (+25% Shard luck)'],
+ ['Offline Farm','200,000 / 1 day · 500,000 / 3 days · the only offline income · no time cap · boss every 15 min'],['Offline','nothing without OFFLINE FARM · report after 1+ minute away'],
+ ['Premium','0.5 SOL / 7 days · speed + auto + blessing + 10% MAGIC FIRE'],['Token','MAGIC FIRE ($MAGIC) · 1B supply · 300M Reward Pool · 30M / day budget'],
+ ['Drops','weight x 0.2 x pool scale x (1 + streak + premium) · +3% per wave · x0.8 per kill at x2 speed'],
+ ['Unlock','50% now · 50% at the next daily reset'],['Withdraw fee','5% back to the pool · resets the streak'],['Keep in game','+10% (game-only)'],
+ ['Streak','+2% drops per day without withdrawing · max +20%'],['Spending','100% back to the Reward Pool'],
+ ['Market','merchant 0.1 SOL once · 10% fee to the pool · sale money 24 h lock · buys trade-locked 24 h · listings last 24 h']]
+ .map(([a,b])=>`<tr><td class="g">${a}</td><td>${b}</td></tr>`).join('');
+
+// search: hide sections that don't match
+$('q').oninput=()=>{const q=$('q').value.trim().toLowerCase();let any=false;
+  document.querySelectorAll('main section').forEach(s=>{const hit=!q||s.textContent.toLowerCase().includes(q);s.classList.toggle('hide',!hit);any=any||hit;
+    const a=document.querySelector('nav a[href="#'+s.id+'"]');if(a)a.style.display=hit?'':'none';});
+  document.querySelectorAll('nav .grp').forEach(g=>{let n=g.nextElementSibling,vis=false;while(n&&n.tagName==='A'){if(n.style.display!=='none')vis=true;n=n.nextElementSibling;}g.style.display=vis?'':'none';});
+  $('nores').style.display=any?'none':'block';};
+// highlight the section on screen
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));});},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+addEventListener('scroll',()=>$('toTop').classList.toggle('on',scrollY>600));$('toTop').onclick=()=>scrollTo({top:0});
+</script>
+</body>
+</html>
