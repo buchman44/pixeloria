@@ -20,7 +20,7 @@
   "beta.s1h": "Main",
   "beta.s1p": "Main di browser PC atau HP. Tidak perlu wallet untuk bertarung, summon, atau naik level.",
   "beta.s2h": "Hubungkan",
-  "beta.s2p": "Hubungkan wallet Solana seperti Phantom, Solflare, atau Backpack. Biaya dibayar dengan SOL, tapi mint gratis selama beta test: tanpa biaya gas.",
+  "beta.s2p": "Hubungkan wallet Solana seperti Phantom, Solflare, atau MetaMask. Biaya dibayar dengan SOL, tapi mint gratis selama beta test: tanpa biaya gas.",
   "beta.s3h": "Mint",
   "beta.s3p": "Mint hero Epic atau yang lebih tinggi sebagai aset dalam game. Mint itu opsional, dan gamenya tetap sama tanpa itu.",
   "beta.s4h": "Trade",

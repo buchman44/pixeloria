@@ -20,7 +20,7 @@
   "beta.s1h": "Maglaro",
   "beta.s1p": "Maglaro sa browser ng PC o phone. Hindi kailangan ng wallet para lumaban, mag-summon o mag-level up.",
   "beta.s2h": "Kumonekta",
-  "beta.s2p": "I-link ang isang Solana wallet gaya ng Phantom, Solflare o Backpack. SOL ang pambayad sa fees, pero libre ang pag-mint habang beta test: walang gas fee.",
+  "beta.s2p": "I-link ang isang Solana wallet gaya ng Phantom, Solflare o MetaMask. SOL ang pambayad sa fees, pero libre ang pag-mint habang beta test: walang gas fee.",
   "beta.s3h": "Mag-mint",
   "beta.s3p": "Mag-mint ng Epic o mas mataas na hero bilang in-game asset. Opsyonal ang pag-mint, at pareho lang ang laro kahit hindi ka mag-mint.",
   "beta.s4h": "Mag-trade",

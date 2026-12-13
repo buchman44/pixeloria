@@ -20,7 +20,7 @@
   "beta.s1h": "Oyna",
   "beta.s1p": "Bilgisayarında ya da telefonunda tarayıcıdan oyna. Savaşmak, çağırmak ya da seviye atlamak için cüzdan gerekmez.",
   "beta.s2h": "Bağlan",
-  "beta.s2p": "Phantom, Solflare ya da Backpack gibi bir Solana cüzdanı bağla. Ücretler SOL ile ödenir, ama beta testi boyunca mint etmek ücretsizdir: gas ücreti yok.",
+  "beta.s2p": "Phantom, Solflare ya da MetaMask gibi bir Solana cüzdanı bağla. Ücretler SOL ile ödenir, ama beta testi boyunca mint etmek ücretsizdir: gas ücreti yok.",
   "beta.s3h": "Mint Et",
   "beta.s3p": "Epik ya da daha üstü bir kahramanı oyun içi varlık olarak mint et. Mint etmek isteğe bağlıdır ve oyun onsuz da aynı şekilde oynanır.",
   "beta.s4h": "Takas Et",

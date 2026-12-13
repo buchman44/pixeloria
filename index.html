@@ -249,7 +249,7 @@ body.noscroll{overflow:hidden}
     <p class="lede" data-t="beta.lede">The beta tests two things at once: the game, and its optional on-chain layer. Everything runs on the Solana testnet, so nothing you do costs real money.</p>
     <div class="loop">
       <div class="step"><img src="assets/ui/i-sword.png" alt=""><h3 data-t="beta.s1h">Play</h3><p data-t="beta.s1p">Play in your browser on a PC or phone. No wallet is needed to battle, summon or level up.</p></div>
-      <div class="step"><img src="assets/ui/i-wallet.png" alt=""><h3 data-t="beta.s2h">Connect</h3><p data-t="beta.s2p">Link a Solana wallet such as Phantom, Solflare or Backpack. Fees are paid in SOL, but minting is free during the beta test: there is no gas fee.</p></div>
+      <div class="step"><img src="assets/ui/i-wallet.png" alt=""><h3 data-t="beta.s2h">Connect</h3><p data-t="beta.s2p">Link a Solana wallet such as Phantom, Solflare or MetaMask. Fees are paid in SOL, but minting is free during the beta test: there is no gas fee.</p></div>
       <div class="step"><img src="assets/ui/i-token.png" alt=""><h3 data-t="beta.s3h">Mint</h3><p data-t="beta.s3p">Mint an Epic or better hero as an in-game asset. Minting is optional, and the game plays the same without it.</p></div>
       <div class="step"><img src="assets/ui/i-market.png" alt=""><h3 data-t="beta.s4h">Trade</h3><p data-t="beta.s4p">List or buy heroes with SHARD points on the testnet market.</p></div>
       <div class="step"><img src="assets/ui/i-question.png" alt=""><h3 data-t="beta.s5h">Report</h3><p data-t="beta.s5p">Tell us what broke, what felt slow and what was fun. Your reports set the list for launch.</p></div>
@@ -323,7 +323,7 @@ body.noscroll{overflow:hidden}
 {
 /* COMMUNITY LINKS: paste your X profile and Discord invite between the quotes,
    e.g. x:'https://x.com/yourname', discord:'https://discord.gg/yourcode'. Empty = shown as "Coming soon". */
-const SOCIAL={x:'',discord:''};
+const SOCIAL={x:'',discord:'https://discord.gg/RsAsytzY9Y'};
 
 /* TRAILER: put the trailer between the quotes, either a video file in this folder (e.g. 'assets/trailer.mp4')
    or a YouTube link. Empty = an empty video frame marked "Coming soon".
@@ -332,8 +332,8 @@ const TRAILER='assets/trailer.mp4';
 const TRAILER_POSTER='assets/trailer-poster.png';
 
 /* WALLET_DEMO: true = Connect Wallet is a demo for now: every wallet button "connects" a demo address,
-   no wallet app needed. false = real Solana wallets (Phantom, Solflare, Backpack), see PLAY below. */
-const WALLET_DEMO=true;
+   no wallet app needed. false = real Solana wallets (Phantom, Solflare, MetaMask), see PLAY below. */
+const WALLET_DEMO=false;
 
 /* LANGUAGES: English is written in this page (the data-t / data-ta attributes above and EN below).
    The others load from lang/<code>.json, which use the same keys. Hero, foe, world and move names stay in English. */
@@ -500,7 +500,7 @@ langList.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if
 document.addEventListener('click',e=>{if(!langList.hidden&&!e.target.closest('.lang'))openLang(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!langList.hidden){openLang(false);langBtn.focus();}});
 
-/* PLAY: Play for Free asks for a Solana wallet first (Phantom, Solflare or Backpack), then plays the intro
+/* PLAY: Play for Free asks for a Solana wallet first (Phantom, Solflare or MetaMask), then plays the intro
    (assets/play-intro.mp4, made in Pixelorama: trailer/pxo/play-intro.pxo) and opens the game. Connecting only
    reads the wallet's public address; nothing is signed or sent. The address stays in this browser as
    'pixeloria.wallet', and the game sends anyone without one back here (index.html#play opens this window). */
@@ -509,9 +509,22 @@ const WALLETS=[
   'https://phantom.com/download',u=>`https://phantom.app/ul/browse/${encodeURIComponent(u)}?ref=${encodeURIComponent(location.origin)}`],
  ['solflare','Solflare',()=>window.solflare?.isSolflare?window.solflare:null,
   'https://solflare.com/download',u=>`https://solflare.com/ul/v1/browse/${encodeURIComponent(u)}?ref=${encodeURIComponent(location.origin)}`],
- ['backpack','Backpack',()=>window.backpack?.isBackpack?window.backpack:null,'https://backpack.app/downloads',null]];
+ ['metamask','MetaMask',()=>metamask(),
+  'https://metamask.io/download/',u=>`https://metamask.app.link/dapp/${u.replace(/^https?:\/\//,'')}`]];
 const play=$('play'),wlist=$('wlist'),wmsg=$('wmsg'),introV=$('introV');
 let playFrom=null,busy=false;
+/* MetaMask's Solana wallet has no window.xxx object: it announces itself the Wallet Standard way
+   (the 'wallet-standard:register-wallet' and 'wallet-standard:app-ready' events), so the page keeps a list */
+const STD=[];
+(()=>{const api=Object.freeze({register:(...ws)=>{STD.push(...ws);if(!play.hidden&&!busy)wallets();
+    return ()=>{ws.forEach(w=>{const i=STD.indexOf(w);if(i>=0)STD.splice(i,1);});};}});
+  window.addEventListener('wallet-standard:register-wallet',e=>{try{e.detail(api);}catch(err){}});
+  try{window.dispatchEvent(new CustomEvent('wallet-standard:app-ready',{detail:api}));}catch(err){}})();
+/* MetaMask, if it is in this browser with Solana: connect() asks it for the Solana account's address */
+function metamask(){const w=STD.find(x=>/metamask/i.test(x.name||'')&&(x.chains||[]).some(c=>String(c).startsWith('solana:'))
+    &&x.features?.['standard:connect']);
+  return w?{connect:async()=>{const r=await w.features['standard:connect'].connect();const all=(r&&r.accounts)||w.accounts||[];
+    const a=all.find(x=>(x.chains||[]).some(c=>String(c).startsWith('solana:')))||all[0];return {publicKey:a?.address||''};}}:null;}
 /* a wallet in this browser: Connect. None, on a phone: open this page inside the wallet's app. Else: Install */
 function wallets(){const here=location.origin+location.pathname+'#play',phone=matchMedia('(pointer:coarse)').matches;
   wlist.innerHTML=WALLETS.map(([id,name,get,dl,deep])=>WALLET_DEMO||get()?`<button type="button" class="wrow" data-w="${id}"><span>${name}</span><b>${up(t('w.connect'))}</b></button>`

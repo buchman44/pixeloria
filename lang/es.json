@@ -20,7 +20,7 @@
   "beta.s1h": "Juega",
   "beta.s1p": "Juega en el navegador de tu PC o móvil. No necesitas wallet para combatir, invocar o subir de nivel.",
   "beta.s2h": "Conecta",
-  "beta.s2p": "Vincula una wallet de Solana, como Phantom, Solflare o Backpack. Las comisiones se pagan en SOL, pero mintear es gratis durante la beta: no hay comisión de gas.",
+  "beta.s2p": "Vincula una wallet de Solana, como Phantom, Solflare o MetaMask. Las comisiones se pagan en SOL, pero mintear es gratis durante la beta: no hay comisión de gas.",
   "beta.s3h": "Mintea",
   "beta.s3p": "Mintea un héroe Épico o superior como activo del juego. Mintear es opcional y el juego funciona igual sin hacerlo.",
   "beta.s4h": "Comercia",
